@@ -4,13 +4,15 @@ import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import javafx.scene.control.Cell;
 
+import java.util.Random;
+
 public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler {
 
     private static GameModel myself;
-    private CellModel[][] grid;
     private int rows = 9;
     private int cols = 9;
-    private int totalMines;
+    private int totalMines = 10;
+    private final CellModel[][] grid = new CellModel[rows][cols];
 
 
     private GameModel() {
@@ -32,7 +34,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
                 grid[row][col] = new CellModel();
             }
         }
-        // setMines()
+        placeMines();
         // check number of mines and change Cell status
     }
 
@@ -46,7 +48,19 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         return;
     }
 
-    // add all the relevant missing behaviours
-    // ...
+    private void placeMines() {
+        Random rand = new Random();
+        int minesPlaced = 0;
+
+        while (minesPlaced < totalMines) {
+            int r = rand.nextInt(rows);
+            int c = rand.nextInt(cols);
+            if (!grid[r][c].isMine()) {
+                grid[r][c].setMine(true);
+                minesPlaced++;
+            }
+        }
+    }
+
 
 }
