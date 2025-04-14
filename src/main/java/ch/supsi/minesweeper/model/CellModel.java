@@ -6,11 +6,20 @@ public class CellModel {
     private int adjacentMines;
     private boolean isFlagged;
 
-    public CellModel(boolean isMine, boolean isRevealed, int adjacentMines, boolean isFlagged) {
-        this.isMine = isMine;
-        this.isRevealed = isRevealed;
+    public void setMine(boolean mine) {
+        isMine = mine;
+    }
+
+    public void setRevealed(boolean revealed) {
+        isRevealed = revealed;
+    }
+
+    public void setAdjacentMines(int adjacentMines) {
         this.adjacentMines = adjacentMines;
-        this.isFlagged = isFlagged;
+    }
+
+    public void setFlagged(boolean flagged) {
+        isFlagged = flagged;
     }
 
     public boolean isMine() {

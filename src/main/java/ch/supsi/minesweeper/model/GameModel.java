@@ -7,9 +7,9 @@ import javafx.scene.control.Cell;
 public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler {
 
     private static GameModel myself;
-    private Cell[][] grid;
-    private int rows;
-    private int cols;
+    private CellModel[][] grid;
+    private int rows = 9;
+    private int cols = 9;
     private int totalMines;
 
 
@@ -27,7 +27,13 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     @Override
     public void newGame() {
-
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                grid[row][col] = new CellModel();
+            }
+        }
+        // setMines()
+        // check number of mines and change Cell status
     }
 
     @Override
