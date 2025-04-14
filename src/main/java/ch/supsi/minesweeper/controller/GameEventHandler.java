@@ -1,6 +1,4 @@
-package ch.supsi.minesweeper.model;
-
-import ch.supsi.minesweeper.controller.EventHandler;
+package ch.supsi.minesweeper.controller;
 
 public interface GameEventHandler extends EventHandler {
 

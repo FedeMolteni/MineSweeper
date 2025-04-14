@@ -1,6 +1,9 @@
 package ch.supsi.minesweeper.model;
 
-public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler{
+import ch.supsi.minesweeper.controller.GameEventHandler;
+import ch.supsi.minesweeper.controller.PlayerEventHandler;
+
+public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler {
 
     private static GameModel myself;
 
