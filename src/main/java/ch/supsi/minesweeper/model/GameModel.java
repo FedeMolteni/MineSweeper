@@ -63,4 +63,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     }
 
 
+    public CellModel[][] getGeneratedBoard() {
+        return this.grid;
+    }
 }

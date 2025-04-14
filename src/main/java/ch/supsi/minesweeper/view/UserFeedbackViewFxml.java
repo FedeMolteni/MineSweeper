@@ -1,6 +1,7 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.model.AbstractModel;
+import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,6 +13,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
 
 public class UserFeedbackViewFxml implements UncontrolledFxView {
@@ -26,7 +28,8 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     @FXML
     private Text userFeedbackBar;
 
-    private UserFeedbackViewFxml() {}
+    private UserFeedbackViewFxml() {
+    }
 
     public static UserFeedbackViewFxml getInstance() {
         if (myself == null) {
@@ -62,9 +65,15 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     public void update() {
         // get your data from the model, if needed
         // then update this view here
+
+        gameModel.newGame();
+        CellModel[][] cells = gameModel.getGeneratedBoard();
+
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
         Date date = new Date(System.currentTimeMillis());
         this.userFeedbackBar.setText(" updated..." + dateFormat.format(date));
+
+        this.userFeedbackBar.setText(Arrays.deepToString(cells));
     }
 
 }
