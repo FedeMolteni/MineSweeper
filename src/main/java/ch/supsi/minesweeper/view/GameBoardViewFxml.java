@@ -63,11 +63,13 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     private void createBehaviour() {
+        containerPane.getChildren().clear(); // svuota la griglia
         // TODO ricordarsi di cambiare i valori FISSI!!!
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 9; col++) {
                 Button cell = new Button();
                 cell.setMinSize(40, 40); // optional, per dargli una dimensione
+                cell.setFocusTraversable(false); // 🔹 evita il bordo blu
                 int finalRow = row;
                 int finalCol = col;
                 cell.setOnAction(event -> this.playerEventHandler.move(finalRow, finalCol));
