@@ -44,7 +44,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     }
 
     @Override
-    public void move() {
+    public void move(int row, int col) {
         return;
     }
 
