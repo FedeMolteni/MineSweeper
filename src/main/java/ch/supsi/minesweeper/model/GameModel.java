@@ -35,6 +35,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
             }
         }
         placeMines();
+        calculateAdjacency();
         // check number of mines and change Cell status
     }
 
@@ -62,6 +63,49 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         }
     }
 
+    private void calculateAdjacency() {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (!grid[r][c].isMine()) {
+                    int count = 0;
+                    for (int dr = -1; dr <= 1; dr++) {
+                        for (int dc = -1; dc <= 1; dc++) {
+                            int nr = r + dr;
+                            int nc = c + dc;
+                            if (isInBounds(nr, nc) && grid[nr][nc].isMine()) {
+                                count++;
+                            }
+                        }
+                    }
+                    grid[r][c].setAdjacentMines(count);
+                }
+            }
+        }
+    }
+
+    public void revealCell(int row, int col) {
+        if (!grid[row][col].isRevealed() && !grid[row][col].isFlagged()) {
+            grid[row][col].setRevealed(true);
+
+            if (!grid[row][col].isMine() && grid[row][col].getAdjacentMines() == 0) {
+                // per svelare le celle adiacenti
+                for (int r = -1; r <= 1; r++) {
+                    for (int c = -1; c <= 1; c++) {
+                        int newRow = row + r;
+                        int newCol = col + c;
+                        if (isInBounds(newRow, newCol) && !(r == 0 && c == 0)) {
+                            revealCell(newRow, newCol);
+                        }
+                    }
+                }
+            }
+            //TODO fare il check per la vittoria o sconfitta.
+        }
+    }
+
+    private boolean isInBounds(int row, int col) {
+        return row >= 0 && row < rows && col >= 0 && col < cols;
+    }
 
     public CellModel[][] getGeneratedBoard() {
         return this.grid;
