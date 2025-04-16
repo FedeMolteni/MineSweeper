@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.model;
 
-public class CellModel {
+public class CellModel extends AbstractModel {
     private boolean isMine;
     private boolean isRevealed;
     private int adjacentMines;
