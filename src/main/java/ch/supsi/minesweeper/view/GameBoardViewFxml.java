@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -27,7 +28,7 @@ public class GameBoardViewFxml implements ControlledFxView {
     private GameModel gameModel;
 
     @FXML
-    private List<Button> cellModels;
+    private List<Button> cellModels = new ArrayList<>();
 
     @FXML
     private GridPane containerPane;
