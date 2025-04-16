@@ -49,8 +49,8 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     // ...
 
     @Override
-    public void move() {
-        this.gameModel.move();
+    public void move(int row, int col) {
+        this.gameModel.revealCell(row, col);
         views.forEach(DataView::update);
     }
 
