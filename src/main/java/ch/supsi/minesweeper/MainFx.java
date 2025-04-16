@@ -42,6 +42,7 @@ public class MainFx extends Application {
         this.gameBoardView.initialize(this.playerEventHandler, this.gameModel);
         this.userFeedbackView.initialize(this.gameModel);
         GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
+        GameController.getInstance().newGame();
     }
 
     @Override

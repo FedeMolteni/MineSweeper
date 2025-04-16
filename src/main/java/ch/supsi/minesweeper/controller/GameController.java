@@ -31,9 +31,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
     @Override
     public void newGame() {
-        // do whatever you must do to start a new game
-
-        // then update your views
+        gameModel.newGame();
         this.views.forEach(DataView::update);
     }
 
