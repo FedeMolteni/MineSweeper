@@ -28,7 +28,6 @@ public class GameBoardViewFxml implements ControlledFxView {
 
     private GameModel gameModel;
 
-    @FXML
     private Button[][] cellModels = new Button[9][9];
 
     @FXML
@@ -72,8 +71,8 @@ public class GameBoardViewFxml implements ControlledFxView {
                 int finalRow = row;
                 int finalCol = col;
                 cell.setOnAction(event -> this.playerEventHandler.move(finalRow, finalCol));
-                containerPane.add(cell, col, row);
                 cellModels[row][col] = cell;
+                containerPane.add(cell, col, row);
             }
         }
     }
