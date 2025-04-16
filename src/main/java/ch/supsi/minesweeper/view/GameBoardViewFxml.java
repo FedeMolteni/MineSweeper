@@ -12,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -28,7 +29,7 @@ public class GameBoardViewFxml implements ControlledFxView {
     private GameModel gameModel;
 
     @FXML
-    private List<Button> cellModels = new ArrayList<>();
+    private Button[][] cellModels = new Button[9][9];
 
     @FXML
     private GridPane containerPane;
@@ -63,17 +64,20 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     private void createBehaviour() {
-        // TODO rendere dinamica la dimensione della griglia!
+        // TODO ricordarsi di cambiare i valori FISSI!!!
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 9; col++) {
                 Button cell = new Button();
+                cell.setMinSize(40, 40); // optional, per dargli una dimensione
                 int finalRow = row;
                 int finalCol = col;
-                cell.setOnAction(event -> {this.playerEventHandler.move(finalRow, finalCol);});
-                cellModels.add(cell);
+                cell.setOnAction(event -> this.playerEventHandler.move(finalRow, finalCol));
+                containerPane.add(cell, col, row);
+                cellModels[row][col] = cell;
             }
         }
     }
+
 
     @Override
     public Node getNode() {
@@ -82,11 +86,35 @@ public class GameBoardViewFxml implements ControlledFxView {
 
     @Override
     public void update() {
-        // get your data from the model, if needed
-        // then update this view here
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
-        Date date = new Date(System.currentTimeMillis());
-        System.out.println(this.getClass().getSimpleName() + " updated..." + dateFormat.format(date));
+        try {
+            for (int row = 0; row < 9; row++) {
+                for (int col = 0; col < 9; col++) {
+                    CellModel cell = gameModel.getCell(row, col);
+                    Button button = getButton(row, col);
+                    if (cell.isRevealed()) {
+                        if (cell.isMine()) {
+                            button.setText("💣");
+                            button.setDisable(true);
+                        } else {
+                            int count = cell.getAdjacentMines();
+                            button.setText(count > 0 ? String.valueOf(count) : "");
+                            button.setDisable(true);
+                        }
+                    } else if (cell.isFlagged()) {
+                        button.setText("🚩");
+                    } else {
+                        button.setText("");
+                        button.setDisable(false);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private Button getButton(int row, int col) {
+        return cellModels[row][col];
     }
 
 }

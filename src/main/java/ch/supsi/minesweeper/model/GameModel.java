@@ -107,6 +107,14 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         return row >= 0 && row < rows && col >= 0 && col < cols;
     }
 
+    public CellModel getCell(int row, int col) throws Exception {
+        if (isInBounds(row, col)) {
+            return grid[row][col];
+        } else {
+            throw new Exception("Could not find cell at row " + row + " and col " + col);
+        }
+    }
+
     public CellModel[][] getGeneratedBoard() {
         return this.grid;
     }
