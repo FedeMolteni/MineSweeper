@@ -31,7 +31,7 @@ public class GameBoardViewFxml implements ControlledFxView {
     private Button[][] cellModels = new Button[9][9];
 
     @FXML
-    private GridPane containerPane;
+    private GridPane containerPane = new GridPane();
     
     private GameBoardViewFxml() {}
 
@@ -39,17 +39,17 @@ public class GameBoardViewFxml implements ControlledFxView {
         if (myself == null) {
             myself = new GameBoardViewFxml();
 
-            try {
-                URL fxmlUrl = GameBoardViewFxml.class.getResource("/gameboard.fxml");
-                if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-                    fxmlLoader.setController(myself);
-                    fxmlLoader.load();
-                }
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+//            try {
+//                URL fxmlUrl = GameBoardViewFxml.class.getResource("/gameboard.fxml");
+//                if (fxmlUrl != null) {
+//                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+//                    fxmlLoader.setController(myself);
+//                    fxmlLoader.load();
+//                }
+//
+//            } catch (IOException e) {
+//                throw new RuntimeException(e);
+//            }
         }
 
         return myself;
@@ -63,7 +63,8 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     private void createBehaviour() {
-        containerPane.getChildren().clear(); // svuota la griglia
+        System.out.println("createBehaviour() chiamato");
+        // containerPane.getChildren().clear(); // svuota la griglia
         // TODO ricordarsi di cambiare i valori FISSI!!!
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 9; col++) {
