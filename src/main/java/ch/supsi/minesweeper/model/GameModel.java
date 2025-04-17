@@ -46,7 +46,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     @Override
     public void move(int row, int col) {
-        return;
+        revealCell(row, col);
     }
 
     private void placeMines() {
