@@ -104,9 +104,6 @@ public class GameBoardViewFxml implements ControlledFxView {
                         }
                     } else if (cell.isFlagged()) {
                         button.setText("🚩");
-                    } else {
-                        button.setText("");
-                        button.setDisable(false);
                     }
                 }
             }
