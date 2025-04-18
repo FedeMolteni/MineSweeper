@@ -2,6 +2,7 @@ package ch.supsi.minesweeper.model;
 
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
+import ch.supsi.minesweeper.event.GameAction;
 import javafx.scene.control.Cell;
 
 import java.util.Random;
@@ -13,7 +14,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     private int cols = 9;
     private int totalMines = 10;
     private final CellModel[][] grid = new CellModel[rows][cols];
-
+    private GameAction lastAction;
 
     private GameModel() {
         super();
@@ -126,5 +127,13 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     public CellModel[][] getGeneratedBoard() {
         return this.grid;
+    }
+
+    public void setLastAction(GameAction action) {
+        this.lastAction = action;
+    }
+
+    public GameAction getLastAction() {
+        return this.lastAction;
     }
 }

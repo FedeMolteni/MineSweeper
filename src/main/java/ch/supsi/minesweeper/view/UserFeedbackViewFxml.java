@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.view;
 
+import ch.supsi.minesweeper.event.GameAction;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
@@ -63,16 +64,17 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     @Override
     public void update() {
-        // get your data from the model, if needed
-        // then update this view here
-
-        CellModel[][] cells = gameModel.getGeneratedBoard();
-
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
-        Date date = new Date(System.currentTimeMillis());
-        this.userFeedbackBar.setText(" updated..." + dateFormat.format(date));
-
-        this.userFeedbackBar.setText(Arrays.deepToString(cells));
+        GameAction action = gameModel.getLastAction();
+        String message;
+        if (action != null) {
+            message = "Feedback aggiornato --> " + action;
+            System.out.println(message);
+            this.userFeedbackBar.setText(message);
+        } else {
+            message = "Feedback aggiornato senza azione";
+            System.out.println(message);
+            this.userFeedbackBar.setText(message);
+        }
     }
 
 }

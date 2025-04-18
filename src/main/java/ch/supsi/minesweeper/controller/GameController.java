@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.controller;
 
+import ch.supsi.minesweeper.event.GameAction;
 import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.DataView;
@@ -10,7 +11,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
     private static GameController myself;
 
-    private GameModel gameModel;
+    private final GameModel gameModel;
 
     private List<DataView> views;
 
@@ -44,12 +45,10 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
         this.views.forEach(DataView::update);
     }
 
-    // add all the relevant methods to handle all those defined by the GameEventHandler interface
-    // ...
-
     @Override
     public void move(int row, int col) {
-        this.gameModel.revealCell(row, col);
+        gameModel.setLastAction(new GameAction(GameAction.ActionType.MOVE, row, col));
+        gameModel.revealCell(row, col);
         views.forEach(DataView::update);
     }
 
@@ -58,12 +57,14 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
         try {
             CellModel cell = gameModel.getCell(row, col);
             if (!cell.isRevealed()) {
-                cell.setFlagged(!cell.isFlagged()); // cambia stato del flag
+                gameModel.setLastAction(new GameAction(GameAction.ActionType.FLAG, row, col));
+                cell.setFlagged(!cell.isFlagged());
                 views.forEach(DataView::update);
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
 
 }

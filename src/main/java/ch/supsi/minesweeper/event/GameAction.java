@@ -1,0 +1,36 @@
+package ch.supsi.minesweeper.event;
+
+public class GameAction {
+    public enum ActionType {
+        MOVE,
+        FLAG
+    }
+
+    private final ActionType type;
+    private final int row;
+    private final int col;
+
+    public GameAction(ActionType type, int row, int col) {
+        this.type = type;
+        this.row = row;
+        this.col = col;
+    }
+
+    public ActionType getType() {
+        return type;
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    public int getCol() {
+        return col;
+    }
+
+    @Override
+    public String toString() {
+        return "Azione: " + type + " su cella (" + row + ", " + col + ")";
+    }
+}
+
