@@ -49,6 +49,15 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         revealCell(row, col);
     }
 
+    @Override
+    public void flag(int row, int col) {
+        CellModel cell = grid[row][col];
+        if (!cell.isFlagged())
+            cell.setFlagged(true);
+        else
+            cell.setFlagged(false);
+    }
+
     private void placeMines() {
         Random rand = new Random();
         int minesPlaced = 0;

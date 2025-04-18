@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
@@ -32,8 +33,9 @@ public class GameBoardViewFxml implements ControlledFxView {
 
     @FXML
     private GridPane containerPane = new GridPane();
-    
-    private GameBoardViewFxml() {}
+
+    private GameBoardViewFxml() {
+    }
 
     public static GameBoardViewFxml getInstance() {
         if (myself == null) {
@@ -73,7 +75,13 @@ public class GameBoardViewFxml implements ControlledFxView {
                 cell.setFocusTraversable(false); // 🔹 evita il bordo blu
                 int finalRow = row;
                 int finalCol = col;
-                cell.setOnAction(event -> this.playerEventHandler.move(finalRow, finalCol));
+                cell.setOnMouseClicked(event -> {
+                    if (event.getButton() == MouseButton.PRIMARY) {
+                        this.playerEventHandler.move(finalRow, finalCol);
+                    } else if (event.getButton() == MouseButton.SECONDARY) {
+                        this.playerEventHandler.flag(finalRow, finalCol);
+                    }
+                });
                 cellModels[row][col] = cell;
                 containerPane.add(cell, col, row);
             }
