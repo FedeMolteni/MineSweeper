@@ -7,10 +7,12 @@ import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
+import javafx.scene.text.Font;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -29,7 +31,7 @@ public class GameBoardViewFxml implements ControlledFxView {
 
     private GameModel gameModel;
 
-    private Button[][] cellModels = new Button[9][9];
+    private final Button[][] cellModels = new Button[9][9];
 
     @FXML
     private GridPane containerPane = new GridPane();
@@ -65,14 +67,18 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     private void createBehaviour() {
-        System.out.println("createBehaviour() chiamato");
-        // containerPane.getChildren().clear(); // svuota la griglia
+        System.out.println("createBehaviour() chiamato --> generazione dei pulsanti!!!");
         // TODO ricordarsi di cambiare i valori FISSI!!!
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 9; col++) {
                 Button cell = new Button();
+
+                // Estetica di ogni bottone
+                cell.setFont(new Font("Verdana", 17));
+                cell.setAlignment(Pos.BASELINE_CENTER);
                 cell.setMinSize(40, 40); // optional, per dargli una dimensione
                 cell.setFocusTraversable(false); // 🔹 evita il bordo blu
+
                 int finalRow = row;
                 int finalCol = col;
                 cell.setOnMouseClicked(event -> {
@@ -82,6 +88,7 @@ public class GameBoardViewFxml implements ControlledFxView {
                         this.playerEventHandler.flag(finalRow, finalCol);
                     }
                 });
+
                 cellModels[row][col] = cell;
                 containerPane.add(cell, col, row);
             }
