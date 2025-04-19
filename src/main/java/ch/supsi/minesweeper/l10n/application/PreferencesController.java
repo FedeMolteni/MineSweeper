@@ -30,4 +30,13 @@ public class PreferencesController {
         return this.preferencesModel.getPreference(key);
     }
 
+    /**
+     * Restituisce il tag della lingua attualmente configurato.
+     * @return String Il tag della lingua (es. "en", "it")
+     */
+    public String getCurrentLanguage() {
+        // Delega la chiamata al modello
+        return this.preferencesModel.getCurrentLanguage();
+    }
+
 }

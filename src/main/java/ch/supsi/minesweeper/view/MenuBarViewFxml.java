@@ -1,6 +1,7 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
+import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.GameModel;
@@ -13,6 +14,9 @@ import javafx.scene.control.MenuItem;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Locale;
+import java.util.MissingResourceException;
+import java.util.ResourceBundle;
 
 public class MenuBarViewFxml implements ControlledFxView {
 
@@ -50,6 +54,29 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private MenuBarViewFxml() {}
 
+    private static ResourceBundle getResourceBundle() {
+        PreferencesController prefController = PreferencesController.getInstance();
+        String langTag = prefController.getCurrentLanguage();
+
+        if (langTag == null || langTag.trim().isEmpty()) {
+            System.err.println("Warning: Preference 'language-tag' not found or empty. Using fallback to 'en'.");
+            langTag = "en"; // Default to english
+        }
+
+        Locale currentLocale = Locale.forLanguageTag(langTag);
+
+        try {
+            return ResourceBundle.getBundle("i18n.labels", currentLocale);
+        } catch (MissingResourceException e) {
+            System.err.println("Error: ResourceBundle not found for language tag: '" + langTag + "'. Attempting fallback to default/English Locale.");
+            try {
+                return ResourceBundle.getBundle("i18n.labels", Locale.ENGLISH);
+            } catch (MissingResourceException e2) {
+                throw new RuntimeException("Critical Error: Unable to load even the default ResourceBundle 'i18n.labels'.", e2);
+            }
+        }
+    }
+
     public static MenuBarViewFxml getInstance() {
         if (myself == null) {
             myself = new MenuBarViewFxml();
@@ -59,6 +86,8 @@ public class MenuBarViewFxml implements ControlledFxView {
                 if (fxmlUrl != null) {
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
+                    // Load correct language
+                    fxmlLoader.setResources(getResourceBundle());
                     fxmlLoader.load();
                 }
 
@@ -98,6 +127,25 @@ public class MenuBarViewFxml implements ControlledFxView {
         // get your data from the model, if needed
         // then update this view here
         System.out.println(this.getClass().getSimpleName() + " updated");
+    }
+
+    // May be used to reload the language without closing the app
+    public void reloadViewForLanguageChange() {
+        try {
+            URL fxmlUrl = MenuBarViewFxml.class.getResource("/menubar.fxml");
+            if (fxmlUrl != null) {
+                FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                fxmlLoader.setController(this);
+                fxmlLoader.setResources(getResourceBundle());
+
+                MenuBar loadedMenuBar = fxmlLoader.load();
+                this.menuBar.getMenus().setAll(loadedMenuBar.getMenus());
+
+                this.createBehaviour();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to reload menubar.fxml for language change", e);
+        }
     }
 
 }
