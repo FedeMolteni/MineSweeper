@@ -30,7 +30,7 @@ public class GameAction {
 
     @Override
     public String toString() {
-        return "Azione: " + type + " su cella (" + row + ", " + col + ")";
+        return "Action: " + type + " on cell (" + row + ", " + col + ")";
     }
 }
 

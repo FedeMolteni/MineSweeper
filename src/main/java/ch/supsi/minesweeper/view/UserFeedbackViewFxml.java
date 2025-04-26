@@ -55,6 +55,11 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     @Override
     public void initialize(AbstractModel model) {
         this.gameModel = (GameModel) model;
+        this.containerPane.setStyle(
+                "-fx-background-insets: 0; " +
+                        "-fx-border-color: transparent; " +
+                        "-fx-effect: none;"
+        );
     }
 
     @Override
@@ -68,11 +73,14 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
         String message;
 
         if (gameModel.isGameOver()) {
-            message = "Hai trovato una bomba, hai perso!";
+            message = "You found a bomb, you lost!";
+            this.userFeedbackBar.setStyle("-fx-fill: red;");
         }else if (action != null) {
-            message = "Feedback aggiornato --> " + action;
+            message = action.toString();
+            this.userFeedbackBar.setStyle("-fx-fill: black;");
         } else {
-            message = "Feedback aggiornato senza azione";
+            message = "";
+            this.userFeedbackBar.setStyle("-fx-fill: black;");
         }
         System.out.println(message);
         this.userFeedbackBar.setText(message);
