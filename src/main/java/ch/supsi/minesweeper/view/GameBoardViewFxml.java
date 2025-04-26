@@ -101,6 +101,11 @@ public class GameBoardViewFxml implements ControlledFxView {
                 for (int col = 0; col < 9; col++) {
                     CellModel cell = gameModel.getCell(row, col);
                     Button button = getButton(row, col);
+
+                    // Resetto tutto ogni volta per risolvere problema del "new game"
+                    button.setDisable(false);
+                    button.setText("");
+
                     if (cell.isRevealed()) {
                         if (cell.isMine()) {
                             button.setText("💣");

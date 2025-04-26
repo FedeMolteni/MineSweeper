@@ -51,6 +51,10 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     @Override
     public void newGame() {
+        this.gameStarted = false;
+        this.gameOver = false;
+        this.lastAction = null; // reset eventuali azioni salvate
+
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 grid[row][col] = new CellModel();
