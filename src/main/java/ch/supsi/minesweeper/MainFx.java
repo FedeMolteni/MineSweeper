@@ -42,7 +42,8 @@ public class MainFx extends Application {
         this.gameBoardView.initialize(this.playerEventHandler, this.gameModel);
         this.userFeedbackView.initialize(this.gameModel);
         GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
-        GameController.getInstance().newGame();
+
+        // GameController.getInstance().newGame(); // rimossa perchè non deve partire subito!
     }
 
     @Override
@@ -77,6 +78,10 @@ public class MainFx extends Application {
         primaryStage.setScene(scene);
         primaryStage.toFront();
         primaryStage.show();
+
+        // Chiamo l'update della view
+        menuBarView.update();
+
     }
 
     public static void main(String[] args) {

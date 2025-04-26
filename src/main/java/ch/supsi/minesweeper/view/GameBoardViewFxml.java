@@ -6,22 +6,12 @@ import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
-
-import java.io.IOException;
-import java.lang.reflect.Field;
-import java.net.URL;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 public class GameBoardViewFxml implements ControlledFxView {
 
@@ -93,6 +83,7 @@ public class GameBoardViewFxml implements ControlledFxView {
                 containerPane.add(cell, col, row);
             }
         }
+        containerPane.setDisable(true);
     }
 
 
@@ -103,6 +94,8 @@ public class GameBoardViewFxml implements ControlledFxView {
 
     @Override
     public void update() {
+        System.out.println("update() chiamato in GameBoardViewFxml");
+        updateGridEnabledState();
         try {
             for (int row = 0; row < 9; row++) {
                 for (int col = 0; col < 9; col++) {
@@ -126,6 +119,11 @@ public class GameBoardViewFxml implements ControlledFxView {
             System.out.println(e.getMessage());
         }
     }
+
+    private void updateGridEnabledState() {
+        containerPane.setDisable(!gameModel.isGameStarted());
+    }
+
 
     private Button getButton(int row, int col) {
         return cellModels[row][col];

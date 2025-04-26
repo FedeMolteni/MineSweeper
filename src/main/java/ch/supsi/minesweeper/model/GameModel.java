@@ -15,14 +15,30 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     private int totalMines = 10;
     private final CellModel[][] grid = new CellModel[rows][cols];
     private GameAction lastAction;
+    private boolean gameStarted = false;
     private boolean gameOver = false;
 
-    private GameModel() {
-        super();
+    public boolean isGameStarted() {
+        return gameStarted;
     }
 
     public boolean isGameOver() {
         return gameOver;
+    }
+
+    public void startGame() {
+        this.gameStarted = true;
+        this.gameOver = false;
+    }
+
+    public void endGame() {
+        this.gameStarted = false;
+        this.gameOver = true;
+    }
+
+
+    private GameModel() {
+        super();
     }
 
     public static GameModel getInstance() {
@@ -42,7 +58,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         }
         placeMines();
         calculateAdjacency();
-        // check number of mines and change Cell status
+        startGame();
     }
 
     @Override
@@ -102,9 +118,10 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         if (!grid[row][col].isRevealed() && !grid[row][col].isFlagged()) {
             grid[row][col].setRevealed(true);
 
-            // Check per vedere se ho trovato una mina (Vittoria o Sconfitta)
+            // Check per vedere se ho trovato una mina (Sconfitta)
             if (grid[row][col].isMine()) {
                 this.gameOver = true;
+                endGame();
                 return;
             }
 

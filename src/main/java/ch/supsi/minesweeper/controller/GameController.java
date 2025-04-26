@@ -47,6 +47,10 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
     @Override
     public void move(int row, int col) {
+        if (!gameModel.isGameStarted()) {
+            System.out.println("La partita non è ancora iniziata o è già terminata.");
+            return;
+        }
         gameModel.setLastAction(new GameAction(GameAction.ActionType.MOVE, row, col));
         gameModel.revealCell(row, col);
         views.forEach(DataView::update);
@@ -54,6 +58,10 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
     @Override
     public void flag(int row, int col) {
+        if (!gameModel.isGameStarted()) {
+            System.out.println("La partita non è ancora iniziata o è già terminata.");
+            return;
+        }
         try {
             CellModel cell = gameModel.getCell(row, col);
             if (!cell.isRevealed()) {
@@ -65,6 +73,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
             throw new RuntimeException(e);
         }
     }
+
 
 
 }
