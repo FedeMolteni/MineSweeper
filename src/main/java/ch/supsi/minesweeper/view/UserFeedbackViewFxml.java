@@ -66,15 +66,16 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     public void update() {
         GameAction action = gameModel.getLastAction();
         String message;
-        if (action != null) {
+
+        if (gameModel.isGameOver()) {
+            message = "Hai trovato una bomba, hai perso!";
+        }else if (action != null) {
             message = "Feedback aggiornato --> " + action;
-            System.out.println(message);
-            this.userFeedbackBar.setText(message);
         } else {
             message = "Feedback aggiornato senza azione";
-            System.out.println(message);
-            this.userFeedbackBar.setText(message);
         }
+        System.out.println(message);
+        this.userFeedbackBar.setText(message);
     }
 
 }
