@@ -120,7 +120,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
             // Check per vedere se ho trovato una mina (Sconfitta)
             if (grid[row][col].isMine()) {
-                this.gameOver = true;
+                revealAllMines();
                 endGame();
                 return;
             }
@@ -135,6 +135,16 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
                             revealCell(newRow, newCol);
                         }
                     }
+                }
+            }
+        }
+    }
+
+    private void revealAllMines() {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (grid[r][c].isMine()) {
+                    grid[r][c].setRevealed(true);
                 }
             }
         }
