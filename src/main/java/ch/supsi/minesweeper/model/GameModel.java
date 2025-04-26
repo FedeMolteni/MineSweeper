@@ -70,9 +70,62 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     }
 
+    /**
+     * Gestisce la mossa del giocatore rivelando una cella.
+     * - Se la cella selezionata è una mina, il gioco termina.
+     * - Se la cella selezionata è vuota (0 mine adiacenti), rivela ricorsivamente le celle adiacenti.
+     * - Se la cella selezionata ha mine adiacenti, rivela solo quella cella.
+     * - Non fa nulla se la cella è già rivelata, contrassegnata da una bandiera, o se il gioco è finito/non iniziato.
+     *
+     * @param row La riga della cella selezionata (0-based).
+     * @param col La colonna della cella selezionata (0-based).
+     */
     @Override
     public void move(int row, int col) {
-        revealCell(row, col);
+        // Ignora la mossa se la partita non è ancora iniziata o se è finita
+        if (gameOver || !gameStarted) {
+            return;
+        }
+
+        // Coordinate non valide
+        if (!isInBounds(row, col)) {
+            return;
+        }
+
+        CellModel cell = grid[row][col];
+
+        // Non fare nulla se la cella è già stata rivelata o ha una bandiera
+        if (cell.isRevealed() || cell.isFlagged()) {
+            return;
+        }
+
+        cell.setRevealed(true);
+
+        // Fine della mossa, il gioco è terminato
+        if (cell.isMine()) {
+            revealAllMines();
+            endGame();
+            return;
+        }
+
+        // 5. Controllare se la cella è vuota (0 mine adiacenti) per liberare tutte le celle libere adiacenti, ricorsivamente
+        if (cell.getAdjacentMines() == 0) {
+            for (int r = -1; r <= 1; r++) {
+                for (int c = -1; c <= 1; c++) {
+                    if (r == 0 && c == 0) {
+                        continue;
+                    }
+
+                    int adjacentRow = row + r;
+                    int adjacentCol = col + c;
+
+                    if (isInBounds(adjacentRow, adjacentCol)) {
+                        move(adjacentRow, adjacentCol);
+                    }
+                }
+            }
+        }
+
     }
 
     @Override
@@ -113,32 +166,6 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
                         }
                     }
                     grid[r][c].setAdjacentMines(count);
-                }
-            }
-        }
-    }
-
-    public void revealCell(int row, int col) {
-        if (!grid[row][col].isRevealed() && !grid[row][col].isFlagged()) {
-            grid[row][col].setRevealed(true);
-
-            // Check per vedere se ho trovato una mina (Sconfitta)
-            if (grid[row][col].isMine()) {
-                revealAllMines();
-                endGame();
-                return;
-            }
-
-            if (!grid[row][col].isMine() && grid[row][col].getAdjacentMines() == 0) {
-                // per svelare le celle adiacenti
-                for (int r = -1; r <= 1; r++) {
-                    for (int c = -1; c <= 1; c++) {
-                        int newRow = row + r;
-                        int newCol = col + c;
-                        if (isInBounds(newRow, newCol) && !(r == 0 && c == 0)) {
-                            revealCell(newRow, newCol);
-                        }
-                    }
                 }
             }
         }

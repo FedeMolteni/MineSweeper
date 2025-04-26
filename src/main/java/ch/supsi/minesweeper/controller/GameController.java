@@ -52,7 +52,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
             return;
         }
         gameModel.setLastAction(new GameAction(GameAction.ActionType.MOVE, row, col));
-        gameModel.revealCell(row, col);
+        gameModel.move(row, col);
         views.forEach(DataView::update);
     }
 
