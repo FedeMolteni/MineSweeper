@@ -9,12 +9,26 @@ import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 
+import java.util.Objects;
+
 public class GameBoardViewFxml implements ControlledFxView {
 
+    /*
+    Image image = new Image(getClass().getResourceAsStream("/path/to/image.png"));
+ImageView imageView = new ImageView(image);
+imageView.setFitWidth(40); // Imposta la larghezza desiderata
+imageView.setFitHeight(40); // Imposta l'altezza desiderata
+imageView.setPreserveRatio(true); // Mantiene le proporzioni dell'immagine
+
+Button button = new Button();
+button.setGraphic(imageView);
+     */
     private static GameBoardViewFxml myself;
 
     private PlayerEventHandler playerEventHandler;
@@ -92,6 +106,15 @@ public class GameBoardViewFxml implements ControlledFxView {
         return this.containerPane;
     }
 
+    private Node getIconImage(String path) {
+        Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream(path)));
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(20); // Imposta la larghezza desiderata
+        imageView.setFitHeight(20); // Imposta l'altezza desiderata
+        imageView.setPreserveRatio(true); // Mantiene le proporzioni dell'immagine
+        return imageView;
+    }
+
     @Override
     public void update() {
         System.out.println("update() chiamato in GameBoardViewFxml");
@@ -105,10 +128,11 @@ public class GameBoardViewFxml implements ControlledFxView {
                     // Resetto tutto ogni volta per risolvere problema del "new game"
                     button.setDisable(false);
                     button.setText("");
+                    button.setGraphic(null);
 
                     if (cell.isRevealed()) {
                         if (cell.isMine()) {
-                            button.setText("💣");
+                            button.setGraphic(getIconImage("/images/bomb_image.png"));
                             button.setDisable(true);
                         } else {
                             int count = cell.getAdjacentMines();
@@ -116,12 +140,12 @@ public class GameBoardViewFxml implements ControlledFxView {
                             button.setDisable(true);
                         }
                     } else if (cell.isFlagged()) {
-                        button.setText("🚩");
+                        button.setGraphic(getIconImage("/images/flag_image.png"));
                     }
                 }
             }
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.err.println(e.getMessage());
         }
     }
 
