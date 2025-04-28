@@ -39,4 +39,12 @@ public class PreferencesController {
         return this.preferencesModel.getCurrentLanguage();
     }
 
+    public void setPreference(String key, String value) {
+        this.preferencesModel.setPreference(key, value);
+    }
+
+    public void savePreferences() {
+        this.preferencesModel.savePreferences();
+    }
+
 }

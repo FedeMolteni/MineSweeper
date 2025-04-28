@@ -8,9 +8,11 @@ import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -115,7 +117,18 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.saveMenuItem.setOnAction(event -> this.gameEventHandler.save());
 
         // preference menu dialog
-        this.preferencesMenuItem.setOnAction(event -> PreferencesView.getInstance().showPreferencesDialog());
+        this.preferencesMenuItem.setOnAction(event -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
+                Stage stage = new Stage();
+                stage.setScene(new Scene(loader.load()));
+                stage.setTitle("Preferences");
+                stage.show();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
 
         // TODO add event handlers for all necessary menu items
     }
