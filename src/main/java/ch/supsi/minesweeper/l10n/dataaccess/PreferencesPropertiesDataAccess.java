@@ -136,4 +136,27 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
         return userPreferences;
     }
 
+    /**
+     * Saves the provided Properties object to the user preferences file.
+     * @param preferences The Properties object to save.
+     */
+    @Override
+    public void savePreferences(Properties preferences) {
+        if (preferences == null) {
+            throw new IllegalArgumentException("Cannot save null preferences.");
+        }
+
+        Path filePath = getUserPreferencesFilePath();
+        if (!userPreferencesDirectoryExists()) {
+            createUserPreferencesDirectory();
+        }
+
+        try (FileOutputStream fos = new FileOutputStream(String.valueOf(filePath))) {
+            preferences.store(fos, "User preferences");
+            userPreferences = preferences;
+        } catch (IOException e) {
+            System.err.println("Error saving preferences to: " + filePath);
+        }
+    }
+
 }

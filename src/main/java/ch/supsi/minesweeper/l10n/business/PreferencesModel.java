@@ -15,9 +15,6 @@ public class PreferencesModel implements PreferencesBusinessInterface {
     private final PreferencesDataAccessInterface preferencesDao;
     private final Properties userPreferences;
 
-    private static final String RELATIVE_PATH = ".l10ndemo/preferences.properties";
-    private static final String FILE_PATH = System.getProperty("user.home") + File.separator + RELATIVE_PATH;
-
     protected PreferencesModel() {
         this.preferencesDao = PreferencesPropertiesDataAccess.getInstance();
         this.userPreferences = preferencesDao.getPreferences();
@@ -30,31 +27,21 @@ public class PreferencesModel implements PreferencesBusinessInterface {
         return instance;
     }
 
-    public void setPreference(String key, String value) {
-        if (userPreferences != null) {
-            userPreferences.setProperty(key, value);
+    public void setPreference(String key, Object value) {
+        if (key != null && !key.isEmpty() && value != null) {
+            userPreferences.setProperty(key, String.valueOf(value));
         } else {
-            System.err.println("userPreferences è null. Impossibile salvare la preferenza.");
+            System.err.println("PreferencesModel: Invalid key or value for setPreference. Key: " + key);
         }
     }
 
     public void savePreferences() {
         try {
-            File file = new File(FILE_PATH);
-
-            if (!file.exists()) {
-                System.err.println("File di preferenze non trovato: " + FILE_PATH);
-                return;
-            }
-
-            try (FileOutputStream fos = new FileOutputStream(file)) {
-                userPreferences.store(fos, "User Preferences");
-            }
-        } catch (IOException e) {
-            System.err.println("Errore durante il salvataggio delle preferenze: " + e.getMessage());
-            e.printStackTrace();
+            preferencesDao.savePreferences(this.userPreferences);   // Delega il salvataggio al DAO
+            System.out.println("Preferences saved successfully.");
+        } catch (IllegalArgumentException e) {
+            System.err.println("PreferencesModel: Error saving preferences: " + e.getMessage());
         }
-        System.out.println("Preferences salvato!");
     }
 
     @Override

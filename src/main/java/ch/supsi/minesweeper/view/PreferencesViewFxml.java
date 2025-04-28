@@ -6,7 +6,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-public class PreferencesView {
+public class PreferencesViewFxml {
 
     @FXML
     private ComboBox<String> languageComboBox;
