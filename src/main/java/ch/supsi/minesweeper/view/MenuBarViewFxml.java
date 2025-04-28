@@ -114,8 +114,10 @@ public class MenuBarViewFxml implements ControlledFxView {
         // save
         this.saveMenuItem.setOnAction(event -> this.gameEventHandler.save());
 
+        // preference menu dialog
+        this.preferencesMenuItem.setOnAction(event -> PreferencesView.getInstance().showPreferencesDialog());
+
         // TODO add event handlers for all necessary menu items
-        // ...
     }
 
     @Override
@@ -130,7 +132,6 @@ public class MenuBarViewFxml implements ControlledFxView {
 
         // Abilita solo "New" e "Quit" quando il gioco non è iniziato
         boolean gameStarted = gameModel.isGameStarted();
-        preferencesMenuItem.setDisable(!gameStarted);
         openMenuItem.setDisable(!gameStarted);
         saveMenuItem.setDisable(!gameStarted);
         saveAsMenuItem.setDisable(!gameStarted);
