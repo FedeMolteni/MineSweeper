@@ -12,11 +12,11 @@ import java.util.Properties;
 
 public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInterface {
 
-    private static final String defaultPreferencesPath = "/default-user-preferences.properties";
+    private static final String defaultPreferencesPath = "/i18n/default-user-preferences.properties";
 
     private static final String userHomeDirectory = System.getProperty("user.home");
 
-    private static final String preferencesDirectory = ".l10ndemo";
+    private static final String preferencesDirectory = ".config/minesweeper";
 
     private static final String preferencesFile = "preferences.properties";
 
