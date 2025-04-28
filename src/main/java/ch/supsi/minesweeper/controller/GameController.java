@@ -67,13 +67,11 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
             if (!cell.isRevealed()) {
                 if (!cell.isFlagged()) {
                     gameModel.setLastAction(new GameAction(GameAction.ActionType.FLAG, row, col));
-                    cell.setFlagged(!cell.isFlagged());
-                    views.forEach(DataView::update);
                 } else {
                     gameModel.setLastAction(new GameAction(GameAction.ActionType.UNFLAG, row, col));
-                    cell.setFlagged(!cell.isFlagged());
-                    views.forEach(DataView::update);
                 }
+                gameModel.flag(row, col);
+                views.forEach(DataView::update);
             }
         } catch (Exception e) {
             throw new RuntimeException(e);

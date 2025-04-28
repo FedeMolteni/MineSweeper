@@ -3,7 +3,6 @@ package ch.supsi.minesweeper.model;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.event.GameAction;
-import javafx.scene.control.Cell;
 
 import java.util.Random;
 
@@ -13,6 +12,9 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     private int rows = 9;
     private int cols = 9;
     private int totalMines = 10;
+
+    private int nFlagged = 0;
+
     private final CellModel[][] grid = new CellModel[rows][cols];
     private GameAction lastAction;
     private boolean gameStarted = false;
@@ -131,10 +133,13 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     @Override
     public void flag(int row, int col) {
         CellModel cell = grid[row][col];
-        if (!cell.isFlagged())
+        if (!cell.isFlagged() && nFlagged < totalMines) {
             cell.setFlagged(true);
-        else
+            this.nFlagged++;
+        } else if (cell.isFlagged()) {
             cell.setFlagged(false);
+            this.nFlagged--;
+        }
     }
 
     private void placeMines() {
@@ -204,4 +209,6 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     public GameAction getLastAction() {
         return this.lastAction;
     }
+
+
 }
