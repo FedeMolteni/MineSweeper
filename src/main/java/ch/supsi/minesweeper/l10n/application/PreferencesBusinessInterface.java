@@ -6,4 +6,7 @@ public interface PreferencesBusinessInterface {
 
     Object getPreference(String key);
 
+    void savePreferences();
+
+    void setPreference(String key, String value);
 }
