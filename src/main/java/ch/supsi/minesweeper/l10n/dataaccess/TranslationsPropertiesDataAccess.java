@@ -12,7 +12,7 @@ public class TranslationsPropertiesDataAccess implements TranslationsDataAccessI
 
     private static final String translationsResourceBundlePath = "i18n.labels";
 
-    private static final String supportedLanguagesPath = "/supported-languages.properties";
+    private static final String supportedLanguagesPath = "/i18n/supported-languages.properties";
 
     public static TranslationsPropertiesDataAccess myself;
 
@@ -32,6 +32,8 @@ public class TranslationsPropertiesDataAccess implements TranslationsDataAccessI
         Properties supportedLanguageTags = new Properties();
         try {
             InputStream supportedLanguageTagsStream = this.getClass().getResourceAsStream(supportedLanguagesPath);
+            System.out.println(supportedLanguagesPath);
+            System.out.println(supportedLanguageTagsStream);
             supportedLanguageTags.load(supportedLanguageTagsStream);
 
         } catch (IOException ignored) {
