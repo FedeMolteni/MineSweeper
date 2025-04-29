@@ -19,16 +19,6 @@ import java.util.Objects;
 
 public class GameBoardViewFxml implements ControlledFxView {
 
-    /*
-    Image image = new Image(getClass().getResourceAsStream("/path/to/image.png"));
-ImageView imageView = new ImageView(image);
-imageView.setFitWidth(40); // Imposta la larghezza desiderata
-imageView.setFitHeight(40); // Imposta l'altezza desiderata
-imageView.setPreserveRatio(true); // Mantiene le proporzioni dell'immagine
-
-Button button = new Button();
-button.setGraphic(imageView);
-     */
     private static GameBoardViewFxml myself;
 
     private PlayerEventHandler playerEventHandler;
