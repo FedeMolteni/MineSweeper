@@ -130,12 +130,18 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     }
 
+    public boolean checkMaxFlags() {
+        return nFlagged < totalMines;
+    }
+
+
     @Override
     public void flag(int row, int col) {
         CellModel cell = grid[row][col];
-        if (!cell.isFlagged() && nFlagged < totalMines) {
+        if (!cell.isFlagged() && checkMaxFlags()) {
             cell.setFlagged(true);
             this.nFlagged++;
+
         } else if (cell.isFlagged()) {
             cell.setFlagged(false);
             this.nFlagged--;

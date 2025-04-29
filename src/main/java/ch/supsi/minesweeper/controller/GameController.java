@@ -65,7 +65,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
         try {
             CellModel cell = gameModel.getCell(row, col);
             if (!cell.isRevealed()) {
-                if (!cell.isFlagged()) {
+                if (!cell.isFlagged() && gameModel.checkMaxFlags()) {
                     gameModel.setLastAction(new GameAction(GameAction.ActionType.FLAG, row, col));
                 } else {
                     gameModel.setLastAction(new GameAction(GameAction.ActionType.UNFLAG, row, col));

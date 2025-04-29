@@ -93,6 +93,9 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
                 case FLAG:
                     messageKey = "feedback.actionFlag";
                     break;
+                case UNFLAG:
+                    messageKey = "feedback.actionUnflag";
+                    break;
                 default:    // Tipi non gestiti
                     messageKey = "feedback.actionUnknown"; // Fallback
                     messageParams = null;
