@@ -3,7 +3,8 @@ package ch.supsi.minesweeper.event;
 public class GameAction {
     public enum ActionType {
         MOVE,
-        FLAG
+        FLAG,
+        WIN
     }
 
     private final ActionType type;

@@ -80,7 +80,10 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
         Object[] messageParams = null; // Per messaggi con parametri (come le coordinate)
         String style = "-fx-fill: black;";  // Stile di default
 
-        if (gameModel.isGameOver()) {
+        if (action != null && action.getType() == GameAction.ActionType.WIN) {
+            messageKey = "feedback.gameWin";
+            style = "-fx-fill: green;";
+        } else if (gameModel.isGameOver()) {
             messageKey = "feedback.gameOver";
             style = "-fx-fill: red;";
         } else if (action != null) {    // Gestire le diverse azioni con enum e switch case

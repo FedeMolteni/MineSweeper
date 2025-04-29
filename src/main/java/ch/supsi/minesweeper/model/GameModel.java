@@ -12,7 +12,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     private static GameModel myself;
     private int rows = 9;
     private int cols = 9;
-    private int totalMines = 10;
+    private int totalMines = 1;
     private final CellModel[][] grid = new CellModel[rows][cols];
     private GameAction lastAction;
     private boolean gameStarted = false;
@@ -126,6 +126,23 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
             }
         }
 
+        // Dopo aver rivelato la cella e l'eventuale ricorsione:
+        if (checkWinCondition()) {
+            endGame();
+            this.lastAction = new GameAction(GameAction.ActionType.WIN, row, col);
+        }
+    }
+
+    private boolean checkWinCondition() {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                CellModel cell = grid[r][c];
+                if (!cell.isMine() && !cell.isRevealed()) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     @Override
