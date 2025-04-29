@@ -3,14 +3,16 @@ package ch.supsi.minesweeper.l10n.business;
 import ch.supsi.minesweeper.l10n.application.PreferencesBusinessInterface;
 import ch.supsi.minesweeper.l10n.dataaccess.PreferencesPropertiesDataAccess;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.Properties;
 
 public class PreferencesModel implements PreferencesBusinessInterface {
 
-    private static PreferencesModel myself;
+    private static PreferencesModel instance;
 
     private final PreferencesDataAccessInterface preferencesDao;
-
     private final Properties userPreferences;
 
     protected PreferencesModel() {
@@ -19,11 +21,27 @@ public class PreferencesModel implements PreferencesBusinessInterface {
     }
 
     public static PreferencesModel getInstance() {
-        if (myself == null) {
-            myself = new PreferencesModel();
+        if (instance == null) {
+            instance = new PreferencesModel();
         }
+        return instance;
+    }
 
-        return myself;
+    public void setPreference(String key, Object value) {
+        if (key != null && !key.isEmpty() && value != null) {
+            userPreferences.setProperty(key, String.valueOf(value));
+        } else {
+            System.err.println("PreferencesModel: Invalid key or value for setPreference. Key: " + key);
+        }
+    }
+
+    public void savePreferences() {
+        try {
+            preferencesDao.savePreferences(this.userPreferences);   // Delega il salvataggio al DAO
+            System.out.println("Preferences saved successfully.");
+        } catch (IllegalArgumentException e) {
+            System.err.println("PreferencesModel: Error saving preferences: " + e.getMessage());
+        }
     }
 
     @Override
@@ -36,12 +54,6 @@ public class PreferencesModel implements PreferencesBusinessInterface {
         if (key == null || key.isEmpty()) {
             return null;
         }
-
-        if (userPreferences == null) {
-            return null;
-        }
-
         return userPreferences.get(key);
     }
-
 }

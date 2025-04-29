@@ -8,24 +8,31 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Properties;
+import java.util.Locale;
 
 public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInterface {
 
-    private static final String defaultPreferencesPath = "/default-user-preferences.properties";
-
-    private static final String userHomeDirectory = System.getProperty("user.home");
-
-    private static final String preferencesDirectory = ".l10ndemo";
-
+    private static final String defaultPreferencesPath = "/i18n/default-user-preferences.properties";
+    private static final String APP_NAME = "minesweeper"; // Nome dell'applicazione usato per creare la sottocartella
     private static final String preferencesFile = "preferences.properties";
 
-    public static PreferencesPropertiesDataAccess dao;
+    private static final String userHomeDirectory = System.getProperty("user.home");
+    private static final String osName = System.getProperty("os.name").toLowerCase(Locale.ROOT); // Nome dell'OS in minuscolo
 
+    public static PreferencesPropertiesDataAccess dao;
     private static Properties userPreferences;
 
+    // Percorso calcolato dinamicamente in base all'OS
+    private final Path userPreferencesDirectoryPath;
+    private final Path userPreferencesFilePath;
+
     // protected default constructor to avoid a new instance being requested from clients
-    protected PreferencesPropertiesDataAccess() {}
+    protected PreferencesPropertiesDataAccess() {
+        this.userPreferencesDirectoryPath = calculateUserPreferencesDirectoryPath();
+        this.userPreferencesFilePath = this.userPreferencesDirectoryPath.resolve(preferencesFile);
+    }
 
     // singleton instantiation of this data access object
     // guarantees only a single instance exists in the life of the application
@@ -37,8 +44,54 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
         return dao;
     }
 
+    /**
+     * Determina la directory base appropriata per le preferenze utente
+     * in base al sistema operativo.
+     *
+     * @return Il Path della directory base delle preferenze.
+     */
+    private Path calculateBaseDataDirectoryPath() {
+        Path basePath;
+        if (osName.contains("win")) {
+            // Windows: %APPDATA%
+            String appData = System.getenv("APPDATA");
+            if (appData != null && !appData.isEmpty()) {
+                basePath = Paths.get(appData);
+            } else {
+                basePath = Paths.get(userHomeDirectory, "AppData", "Roaming");  // Fallback
+            }
+        } else if (osName.contains("mac")) {
+            // macOS: ~/Library/Application Support
+            basePath = Paths.get(userHomeDirectory, "Library", "Application Support");
+        } else if (osName.contains("nix") || osName.contains("nux") || osName.contains("aix")) {
+            // Linux/Unix: ~/.config (standard XDG)
+            // Potremmo anche controllare la variabile d'ambiente XDG_CONFIG_HOME,
+            basePath = Paths.get(userHomeDirectory, ".config");
+        } else {
+            // Altri sistemi operativi (o se i controlli falliscono): usa una cartella nascosta nella home
+            basePath = Paths.get(userHomeDirectory);
+        }
+        return basePath;
+    }
+
+    /**
+     * Calcola il percorso completo della directory delle preferenze dell'applicazione.
+     *
+     * @return Il Path della directory specifica per l'applicazione.
+     */
+    private Path calculateUserPreferencesDirectoryPath() {
+        Path baseDir = calculateBaseDataDirectoryPath();
+        // Aggiunge il nome dell'applicazione come sottocartella
+        // Per sistemi non Linux/Mac/Win che usano la home, crea una cartella nascosta
+        if (osName.contains("win") || osName.contains("mac") || (osName.contains("nix") || osName.contains("nux") || osName.contains("aix"))) {
+            return baseDir.resolve(APP_NAME);
+        } else {
+            return baseDir.resolve("." + APP_NAME); // Fallback
+        }
+    }
+
     private Path getUserPreferencesDirectoryPath() {
-        return Path.of(userHomeDirectory, preferencesDirectory);
+        return this.userPreferencesDirectoryPath;
     }
 
     private boolean userPreferencesDirectoryExists() {
@@ -57,7 +110,7 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
     }
 
     private Path getUserPreferencesFilePath() {
-        return Path.of(userHomeDirectory, preferencesDirectory, preferencesFile);
+        return this.userPreferencesFilePath;
     }
 
     private boolean userPreferencesFileExists() {
@@ -134,6 +187,29 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
 
         // return the properties object with the loaded preferences
         return userPreferences;
+    }
+
+    /**
+     * Saves the provided Properties object to the user preferences file.
+     * @param preferences The Properties object to save.
+     */
+    @Override
+    public void savePreferences(Properties preferences) {
+        if (preferences == null) {
+            throw new IllegalArgumentException("Cannot save null preferences.");
+        }
+
+        Path filePath = getUserPreferencesFilePath();
+        if (!userPreferencesDirectoryExists()) {
+            createUserPreferencesDirectory();
+        }
+
+        try (FileOutputStream fos = new FileOutputStream(String.valueOf(filePath))) {
+            preferences.store(fos, "User preferences");
+            userPreferences = preferences;
+        } catch (IOException e) {
+            System.err.println("Error saving preferences to: " + filePath);
+        }
     }
 
 }

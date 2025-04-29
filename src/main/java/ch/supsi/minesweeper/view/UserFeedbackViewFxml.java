@@ -1,8 +1,8 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.event.GameAction;
+import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,16 +12,14 @@ import javafx.scene.text.Text;
 
 import java.io.IOException;
 import java.net.URL;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Arrays;
-import java.util.Date;
 
 public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     private static UserFeedbackViewFxml myself;
 
     private GameModel gameModel;
+
+    private TranslationsController translationsController;
 
     @FXML
     private ScrollPane containerPane;
@@ -30,6 +28,7 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     private Text userFeedbackBar;
 
     private UserFeedbackViewFxml() {
+        this.translationsController = TranslationsController.getInstance();
     }
 
     public static UserFeedbackViewFxml getInstance() {
@@ -60,6 +59,13 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
                         "-fx-border-color: transparent; " +
                         "-fx-effect: none;"
         );
+        updateWelcomeMessage();
+    }
+
+    private void updateWelcomeMessage() {
+        String welcomeMessage = translationsController.translate("feedback.welcome");
+        this.userFeedbackBar.setText(welcomeMessage != null ? welcomeMessage : "Welcome!"); // Fallback
+        this.userFeedbackBar.setStyle("-fx-fill: black;");
     }
 
     @Override
@@ -70,20 +76,58 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     @Override
     public void update() {
         GameAction action = gameModel.getLastAction();
-        String message;
+        String messageKey = null;
+        Object[] messageParams = null; // Per messaggi con parametri (come le coordinate)
+        String style = "-fx-fill: black;";  // Stile di default
 
         if (gameModel.isGameOver()) {
-            message = "You found a bomb, you lost!";
-            this.userFeedbackBar.setStyle("-fx-fill: red;");
-        }else if (action != null) {
-            message = action.toString();
-            this.userFeedbackBar.setStyle("-fx-fill: black;");
+            messageKey = "feedback.gameOver";
+            style = "-fx-fill: red;";
+        } else if (action != null) {    // Gestire le diverse azioni con enum e switch case
+            messageParams = new Object[]{action.getRow(), action.getCol()};
+
+            switch (action.getType()) {
+                case MOVE:
+                    messageKey = "feedback.actionMove";
+                    break;
+                case FLAG:
+                    messageKey = "feedback.actionFlag";
+                    break;
+                default:    // Tipi non gestiti
+                    messageKey = "feedback.actionUnknown"; // Fallback
+                    messageParams = null;
+            }
+        } else if (!gameModel.isGameStarted() && !gameModel.isGameOver()) {
+            updateWelcomeMessage(); // Rimostra il messaggio di benvenuto quando ricarico la partita
+            return;
         } else {
-            message = "";
-            this.userFeedbackBar.setStyle("-fx-fill: black;");
+            messageKey = "feedback.gameInProgress"; // Messaggio generico
         }
-        System.out.println(message);
+
+        String message;
+        if (messageKey != null) {
+            String translatedFormat = translationsController.translate(messageKey);
+            if (translatedFormat != null) {
+                if (messageParams != null) {    // La stringa con parametri viene formattata
+                    try {
+                        message = java.text.MessageFormat.format(translatedFormat, messageParams);
+                    } catch (IllegalArgumentException e) {
+                        System.err.println("Errore nella formattazione del messaggio (MessageFormat): " + messageKey + " - " + e.getMessage());
+                        message = translatedFormat; // Fallback
+                    }
+                } else {
+                    message = translatedFormat; // Nessun parametro, niente formattazione
+                }
+            } else {
+                message = "Missing translation for: " + messageKey; // Fallback se la chiave non esiste
+            }
+        } else {
+            message = ""; // Messaggio vuoto di default
+        }
+
+        this.userFeedbackBar.setStyle(style);
         this.userFeedbackBar.setText(message);
+
     }
 
 }
