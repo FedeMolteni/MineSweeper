@@ -4,6 +4,7 @@ public class GameAction {
     public enum ActionType {
         MOVE,
         FLAG,
+        UNFLAG,
         WIN
     }
 

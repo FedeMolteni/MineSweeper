@@ -12,7 +12,10 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     private static GameModel myself;
     private int rows = 9;
     private int cols = 9;
-    private int totalMines = 1;
+    private int totalMines = 10;
+
+    private int nFlagged = 0;
+
     private final CellModel[][] grid = new CellModel[rows][cols];
     private GameAction lastAction;
     private boolean gameStarted = false;
@@ -145,13 +148,22 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         return true;
     }
 
+    public boolean checkMaxFlags() {
+        return nFlagged < totalMines;
+    }
+
+
     @Override
     public void flag(int row, int col) {
         CellModel cell = grid[row][col];
-        if (!cell.isFlagged())
+        if (!cell.isFlagged() && checkMaxFlags()) {
             cell.setFlagged(true);
-        else
+            this.nFlagged++;
+
+        } else if (cell.isFlagged()) {
             cell.setFlagged(false);
+            this.nFlagged--;
+        }
     }
 
     private void placeMines() {

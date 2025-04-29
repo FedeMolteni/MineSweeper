@@ -86,6 +86,8 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
         } else if (gameModel.isGameOver()) {
             messageKey = "feedback.gameOver";
             style = "-fx-fill: red;";
+        } else if (!gameModel.checkMaxFlags()) {
+            messageKey = "feedback.maxFlags";
         } else if (action != null) {    // Gestire le diverse azioni con enum e switch case
             messageParams = new Object[]{action.getRow(), action.getCol()};
 
@@ -95,6 +97,9 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
                     break;
                 case FLAG:
                     messageKey = "feedback.actionFlag";
+                    break;
+                case UNFLAG:
+                    messageKey = "feedback.actionUnflag";
                     break;
                 default:    // Tipi non gestiti
                     messageKey = "feedback.actionUnknown"; // Fallback

@@ -4,7 +4,7 @@ public class CellModel extends AbstractModel {
     private boolean isMine;
     private boolean isRevealed;
     private int adjacentMines;
-    private boolean isFlagged;
+    private boolean isFlagged = false;
 
     public void setMine(boolean mine) {
         isMine = mine;
