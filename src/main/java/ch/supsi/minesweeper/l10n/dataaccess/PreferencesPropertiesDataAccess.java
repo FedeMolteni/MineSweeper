@@ -16,7 +16,8 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
 
     private static final String defaultPreferencesPath = "/i18n/default-user-preferences.properties";
     private static final String APP_NAME = "minesweeper"; // Nome dell'applicazione usato per creare la sottocartella
-    private static final String preferencesFile = "preferences.properties";
+    // abbiamo messo il "." davanti al nome del file per far si che sia nascosto nella directory (come primo livello di sicurezza)
+    private static final String preferencesFile = ".preferences.properties";
 
     private static final String userHomeDirectory = System.getProperty("user.home");
     private static final String osName = System.getProperty("os.name").toLowerCase(Locale.ROOT); // Nome dell'OS in minuscolo
