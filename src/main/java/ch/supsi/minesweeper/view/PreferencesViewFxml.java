@@ -3,7 +3,8 @@ package ch.supsi.minesweeper.view;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.stage.Stage;
 
 public class PreferencesViewFxml {
@@ -12,7 +13,10 @@ public class PreferencesViewFxml {
     private ComboBox<String> languageComboBox;
 
     @FXML
-    private TextField minesTextField;
+    private Slider minesSlider;
+
+    @FXML
+    private Label minesValueLabel;
 
     private PreferencesController preferencesController;
 
@@ -26,17 +30,25 @@ public class PreferencesViewFxml {
         // Precompila i valori salvati
         languageComboBox.setValue(preferencesController.getCurrentLanguage());
         Object mines = preferencesController.getPreference("mines");
-        minesTextField.setText(mines != null ? mines.toString() : "10");
+        int minesValue = mines != null ? Integer.parseInt(mines.toString()) : 10;
+        minesSlider.setValue(minesValue);
+        minesValueLabel.setText(String.valueOf(minesValue));
+
+        // Aggiorna il Label in tempo reale quando lo slider cambia
+        minesSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
+            int intValue = newValue.intValue();
+            minesValueLabel.setText(String.valueOf(intValue));
+        });
     }
 
     @FXML
     private void handleSave() {
         String selectedLanguage = languageComboBox.getValue();
-        String minesInput = minesTextField.getText();
+        int minesValue = (int) minesSlider.getValue();
 
         // Salva le preferenze
         preferencesController.setPreference("language-tag", selectedLanguage);
-        preferencesController.setPreference("mines", minesInput);
+        preferencesController.setPreference("mines", String.valueOf(minesValue));
         preferencesController.savePreferences(); // SALVA SUBITO SUL FILE
 
         // Chiudi la finestra

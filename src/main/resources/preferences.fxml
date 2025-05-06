@@ -11,10 +11,9 @@
         <ComboBox fx:id="languageComboBox"/>
     </HBox>
 
-    <HBox spacing="10" alignment="CENTER">
-        <Label text="Mines:"/>
-        <TextField fx:id="minesTextField"/>
-    </HBox>
+    <Label text="Number of Mines:"/>
+    <Slider fx:id="minesSlider" min="1" max="80" value="10" majorTickUnit="10" minorTickCount="1" showTickLabels="true" showTickMarks="true" snapToTicks="true"/>
+    <Label fx:id="minesValueLabel" text="10"/>
 
     <Button text="Save" onAction="#handleSave"/>
 </VBox>
