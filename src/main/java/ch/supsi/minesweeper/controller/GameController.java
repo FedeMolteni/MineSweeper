@@ -1,6 +1,7 @@
 package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.event.GameAction;
+import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.DataView;
@@ -28,6 +29,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     }
 
     public void initialize(List<DataView> views) {
+        this.gameModel.setTotalMines(Integer.parseInt(PreferencesController.getInstance().getCurrentNumberOfMines()));
         this.views = views;
     }
 

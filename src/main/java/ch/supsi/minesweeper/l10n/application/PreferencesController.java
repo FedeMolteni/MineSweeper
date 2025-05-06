@@ -39,6 +39,11 @@ public class PreferencesController {
         return this.preferencesModel.getCurrentLanguage();
     }
 
+    public String getCurrentNumberOfMines() {
+        // Delega la chiamata al modello
+        return this.preferencesModel.getCurrentNumberOfMines();
+    }
+
     public void setPreference(String key, String value) {
         this.preferencesModel.setPreference(key, value);
     }

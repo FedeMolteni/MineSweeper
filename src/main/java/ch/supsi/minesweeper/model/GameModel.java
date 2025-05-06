@@ -21,6 +21,10 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     private boolean gameStarted = false;
     private boolean gameOver = false;
 
+    public void setTotalMines(int totalMines) {
+        this.totalMines = totalMines;
+    }
+
     public boolean isGameStarted() {
         return gameStarted;
     }

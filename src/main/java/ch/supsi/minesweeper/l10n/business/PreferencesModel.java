@@ -49,6 +49,10 @@ public class PreferencesModel implements PreferencesBusinessInterface {
         return userPreferences.getProperty("language-tag");
     }
 
+    public String getCurrentNumberOfMines() {
+        return userPreferences.getProperty("mines");
+    }
+
     @Override
     public Object getPreference(String key) {
         if (key == null || key.isEmpty()) {

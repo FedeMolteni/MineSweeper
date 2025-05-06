@@ -27,17 +27,24 @@ public class PreferencesViewFxml {
         // Inizializza ComboBox
         languageComboBox.getItems().addAll("en-US", "it-CH");
 
-        // Precompila i valori salvati
+        // Precompila i valori salvati nel ComboBox per la lingua
         languageComboBox.setValue(preferencesController.getCurrentLanguage());
+
+        // Precompila i valori salvati nello Slider
         Object mines = preferencesController.getPreference("mines");
-        int minesValue = mines != null ? Integer.parseInt(mines.toString()) : 10;
+        int minesValue = 10; // valore di default delle mine
+        try {
+            minesValue = mines != null ? Integer.parseInt(mines.toString()) : 10;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid mines value from preferencesFile: " + e.getMessage());
+        }
         minesSlider.setValue(minesValue);
-        minesValueLabel.setText(String.valueOf(minesValue));
+        minesValueLabel.setText("Number: " + minesValue);
 
         // Aggiorna il Label in tempo reale quando lo slider cambia
         minesSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             int intValue = newValue.intValue();
-            minesValueLabel.setText(String.valueOf(intValue));
+            minesValueLabel.setText("Number: " + intValue);
         });
     }
 
