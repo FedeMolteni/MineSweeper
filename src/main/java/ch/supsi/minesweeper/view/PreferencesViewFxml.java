@@ -34,7 +34,10 @@ public class PreferencesViewFxml {
         Object mines = preferencesController.getPreference("mines");
         int minesValue = 10; // valore di default delle mine
         try {
-            minesValue = mines != null ? Integer.parseInt(mines.toString()) : 10;
+            int parsedValue = Integer.parseInt(mines.toString());
+            if (parsedValue >= 1 && parsedValue <= 80) {
+                minesValue = parsedValue;
+            }
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid mines value from preferencesFile: " + e.getMessage());
         }
