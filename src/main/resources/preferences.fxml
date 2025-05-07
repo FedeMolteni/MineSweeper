@@ -4,16 +4,16 @@
 <?import javafx.scene.layout.*?>
 
 <VBox alignment="CENTER" minHeight="200" minWidth="300" spacing="20" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.supsi.minesweeper.view.PreferencesViewFxml">
-    <Label style="-fx-font-size: 20px;" text="Preferences" />
+    <Label style="-fx-font-size: 20px;" fx:id="titleLabel" text="Preferences" />
 
     <HBox alignment="CENTER" spacing="10">
-        <Label text="Language:" />
+        <Label fx:id="languageLabel" text="Language:" />
         <ComboBox fx:id="languageComboBox" />
     </HBox>
 
-    <Label text="Number of Mines:" />
+    <Label fx:id="numberOfMinesLabel" text="Number of Mines:" />
     <Slider fx:id="minesSlider" majorTickUnit="10" max="80" min="1" minorTickCount="1" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="10" />
     <Label fx:id="minesValueLabel" text="10" />
 
-    <Button contentDisplay="CENTER" onAction="#handleSave" text="Save" translateY="-10.0" />
+    <Button fx:id="saveButton" contentDisplay="CENTER" onAction="#handleSave" text="Save" translateY="-10.0" />
 </VBox>

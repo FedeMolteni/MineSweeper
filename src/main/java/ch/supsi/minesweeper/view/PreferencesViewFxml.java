@@ -1,7 +1,9 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
+import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -18,10 +20,25 @@ public class PreferencesViewFxml {
     @FXML
     private Label minesValueLabel;
 
+    @FXML
+    private Label titleLabel;
+
+    @FXML
+    private Label languageLabel;
+
+    @FXML
+    private Label numberOfMinesLabel;
+
+    @FXML
+    private Button saveButton;
+
     private PreferencesController preferencesController;
+
+    private TranslationsController translationsController;
 
     @FXML
     public void initialize() {
+        this.translationsController = TranslationsController.getInstance();
         this.preferencesController = PreferencesController.getInstance();
 
         // Inizializza ComboBox
@@ -42,12 +59,20 @@ public class PreferencesViewFxml {
             System.out.println("Invalid mines value from preferencesFile: " + e.getMessage());
         }
         minesSlider.setValue(minesValue);
-        minesValueLabel.setText("Number: " + minesValue);
+
+        // Traduzione dei testi in base alla lingua
+        titleLabel.setText(translationsController.translate("preferences.title"));
+        languageLabel.setText(translationsController.translate("preferences.language"));
+        numberOfMinesLabel.setText(translationsController.translate("preferences.numberOfMines"));
+        saveButton.setText(translationsController.translate("preferences.save"));
+
+        String message = translationsController.translate("preferences.mine");
+        minesValueLabel.setText(message + " " + minesValue);
 
         // Aggiorna il Label in tempo reale quando lo slider cambia
         minesSlider.valueProperty().addListener((obs, oldValue, newValue) -> {
             int intValue = newValue.intValue();
-            minesValueLabel.setText("Number: " + intValue);
+            minesValueLabel.setText(message + " " + intValue);
         });
     }
 

@@ -122,7 +122,9 @@ public class MenuBarViewFxml implements ControlledFxView {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
-                stage.setTitle("Preferences");
+                ResourceBundle bundle = getResourceBundle();
+                String title = bundle.getString("preferences.title");
+                stage.setTitle(title);
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
