@@ -54,7 +54,8 @@ public class MenuBarViewFxml implements ControlledFxView {
     @FXML
     private MenuItem helpMenuItem;
 
-    private MenuBarViewFxml() {}
+    private MenuBarViewFxml() {
+    }
 
     private static ResourceBundle getResourceBundle() {
         PreferencesController prefController = PreferencesController.getInstance();
@@ -123,6 +124,18 @@ public class MenuBarViewFxml implements ControlledFxView {
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
                 stage.setTitle("Preferences");
+                stage.show();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
+        this.helpMenu.setOnAction(event -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
+                Stage stage = new Stage();
+                stage.setScene(new Scene(loader.load()));
+                stage.setTitle("Help");
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
