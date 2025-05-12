@@ -137,7 +137,9 @@ public class MenuBarViewFxml implements ControlledFxView {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
-                stage.setTitle("Help");
+                ResourceBundle bundle = getResourceBundle();
+                String title = bundle.getString("help.title");
+                stage.setTitle(title);
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
@@ -149,7 +151,9 @@ public class MenuBarViewFxml implements ControlledFxView {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/about.fxml"));
                 Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load()));
-                stage.setTitle("About");
+                ResourceBundle bundle = getResourceBundle();
+                String title = bundle.getString("about.title");
+                stage.setTitle(title);
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
