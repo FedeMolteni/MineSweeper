@@ -130,7 +130,7 @@ public class MenuBarViewFxml implements ControlledFxView {
             }
         });
 
-        this.helpMenu.setOnAction(event -> {
+        this.helpMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
                 Stage stage = new Stage();
