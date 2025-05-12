@@ -142,6 +142,18 @@ public class MenuBarViewFxml implements ControlledFxView {
             }
         });
 
+        this.aboutMenuItem.setOnAction(event -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/about.fxml"));
+                Stage stage = new Stage();
+                stage.setScene(new Scene(loader.load()));
+                stage.setTitle("About");
+                stage.show();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
 
         // TODO add event handlers for all necessary menu items
     }

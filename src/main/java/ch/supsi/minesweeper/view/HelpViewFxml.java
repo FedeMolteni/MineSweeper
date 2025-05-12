@@ -1,23 +1,27 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
+import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 
 public class HelpViewFxml {
 
-    @FXML
-    private ComboBox<String> languageComboBox;
+    public Label titleLabel;
+    public TextArea informationTextarea;
 
-
-    private PreferencesController preferencesController;
+    private TranslationsController translationsController;
 
     public void initialize() {
-        languageComboBox.getItems().addAll("en-US", "it-CH");
 
-        languageComboBox.setValue(preferencesController.getCurrentLanguage());
+        this.translationsController = TranslationsController.getInstance();
+
+        titleLabel.setText(translationsController.translate("help.title"));
+        informationTextarea.setText(translationsController.translate("help.content"));
     }
 }
