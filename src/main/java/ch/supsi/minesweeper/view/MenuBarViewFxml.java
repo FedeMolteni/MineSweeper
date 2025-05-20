@@ -182,7 +182,7 @@ public class MenuBarViewFxml implements ControlledFxView {
 
         // Abilita solo "New" e "Quit" quando il gioco non è iniziato
         boolean gameStarted = gameModel.isGameStarted();
-        openMenuItem.setDisable(!gameStarted);
+        //openMenuItem.setDisable(!gameStarted);
         saveMenuItem.setDisable(!gameStarted);
         saveAsMenuItem.setDisable(!gameStarted);
 
