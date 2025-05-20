@@ -1,5 +1,7 @@
 package ch.supsi.minesweeper.controller;
 
+import ch.supsi.minesweeper.dataPersistence.DataManager;
+import ch.supsi.minesweeper.dataPersistence.GamePersistence;
 import ch.supsi.minesweeper.event.GameAction;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.model.CellModel;
@@ -13,7 +15,9 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
     private static GameController myself;
 
-    private final GameModel gameModel;
+    private GameModel gameModel;
+
+    private DataManager dataManager;
 
     private List<DataView> views;
 
@@ -32,6 +36,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     public void initialize(List<DataView> views) {
         this.gameModel.setTotalMines(Integer.parseInt(PreferencesController.getInstance().getCurrentNumberOfMines()));
         this.views = views;
+        dataManager = new GamePersistence();
     }
 
     @Override
@@ -43,19 +48,21 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     @Override
     public void save(GameModel g) {
         // do whatever you must do to start a new game
-
+        this.dataManager.save(g);
         // then update your views
         this.views.forEach(DataView::update);
     }
 
     @Override
     public void saveAs(GameModel model, Window parentWindow) {
-
+        this.dataManager.saveAs(model, parentWindow);
+        this.views.forEach(DataView::update);
     }
 
     @Override
     public void open(Window window) {
-
+        this.gameModel = this.dataManager.open(window);
+        this.views.forEach(DataView::update);
     }
 
     @Override

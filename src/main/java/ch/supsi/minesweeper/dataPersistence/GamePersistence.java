@@ -41,7 +41,10 @@ public class GamePersistence implements DataManager {
         if (selectedFile != null) {
             ObjectMapper mapper = new ObjectMapper();
             try {
-                return mapper.readValue(selectedFile, GameModel.class);
+                GameModel loaded = mapper.readValue(selectedFile, GameModel.class);
+                GameModel current = GameModel.getInstance();
+                current.copyFrom(loaded); // questo va implementato
+                return current;
             } catch (IOException e) {
                 e.printStackTrace();
             }

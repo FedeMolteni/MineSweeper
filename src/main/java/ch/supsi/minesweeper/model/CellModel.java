@@ -6,6 +6,9 @@ public class CellModel extends AbstractModel {
     private int adjacentMines;
     private boolean isFlagged = false;
 
+    public CellModel() {
+    }
+
     public void setMine(boolean mine) {
         isMine = mine;
     }

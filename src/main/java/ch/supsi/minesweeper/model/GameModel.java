@@ -26,7 +26,7 @@ public class GameModel extends AbstractModel implements PlayerEventHandler {
 
     private int nFlagged = 0;
 
-    private final CellModel[][] grid = new CellModel[rows][cols];
+    private CellModel[][] grid = new CellModel[rows][cols];
 
     private GameAction lastAction;
 
@@ -239,8 +239,52 @@ public class GameModel extends AbstractModel implements PlayerEventHandler {
         }
     }
 
-    public CellModel[][] getGeneratedBoard() {
-        return this.grid;
+    public CellModel[][] getGrid() {
+        return grid;
+    }
+
+    public void setGrid(CellModel[][] grid) {
+        this.grid = grid;
+    }
+
+    public static GameModel getMyself() {
+        return myself;
+    }
+
+    public int getRows() {
+        return rows;
+    }
+
+    public void setRows(int rows) {
+        this.rows = rows;
+    }
+
+    public int getCols() {
+        return cols;
+    }
+
+    public void setCols(int cols) {
+        this.cols = cols;
+    }
+
+    public int getTotalMines() {
+        return totalMines;
+    }
+
+    public int getnFlagged() {
+        return nFlagged;
+    }
+
+    public void setnFlagged(int nFlagged) {
+        this.nFlagged = nFlagged;
+    }
+
+    public void setGameStarted(boolean gameStarted) {
+        this.gameStarted = gameStarted;
+    }
+
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
     }
 
     public void setLastAction(GameAction action) {
@@ -249,5 +293,26 @@ public class GameModel extends AbstractModel implements PlayerEventHandler {
 
     public GameAction getLastAction() {
         return this.lastAction;
+    }
+
+    public void copyFrom(GameModel loaded) {
+        this.rows = loaded.rows;
+        this.cols = loaded.cols;
+        this.totalMines = loaded.totalMines;
+        this.nFlagged = loaded.nFlagged;
+        this.lastAction = loaded.lastAction;
+        this.gameStarted = loaded.gameStarted;
+        this.gameOver = loaded.gameOver;
+
+        if (loaded.grid != null) {
+            this.grid = new CellModel[rows][cols];
+            for (int r = 0; r < rows; r++) {
+                for (int c = 0; c < cols; c++) {
+                    this.grid[r][c] = loaded.grid[r][c];
+                }
+            }
+        } else {
+            System.err.println("Attenzione: grid caricata è null!");
+        }
     }
 }
