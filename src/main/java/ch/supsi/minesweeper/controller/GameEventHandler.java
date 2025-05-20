@@ -1,11 +1,17 @@
 package ch.supsi.minesweeper.controller;
 
+import ch.supsi.minesweeper.model.GameModel;
+import javafx.stage.Window;
+
 public interface GameEventHandler extends EventHandler {
 
-    void newGame();
+    void newGame(GameModel g);
 
-    void save();
+    void save(GameModel model);
 
+    void saveAs(GameModel model, Window parentWindow);
+
+    void open(Window window);
     // add all the relevant missing behaviours
     // ...
 

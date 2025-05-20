@@ -3,22 +3,35 @@ package ch.supsi.minesweeper.model;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.event.GameAction;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import javafx.scene.control.Cell;
 
 import java.util.Random;
 
-public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler {
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class GameModel extends AbstractModel implements PlayerEventHandler {
 
     private static GameModel myself;
+
+    public static void setMyself(GameModel model) {
+        myself = model;
+    }
+
     private int rows = 9;
+
     private int cols = 9;
+
     private int totalMines = 10;
 
     private int nFlagged = 0;
 
     private final CellModel[][] grid = new CellModel[rows][cols];
+
     private GameAction lastAction;
+
     private boolean gameStarted = false;
+
     private boolean gameOver = false;
 
     public void setTotalMines(int totalMines) {
@@ -56,7 +69,6 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         return myself;
     }
 
-    @Override
     public void newGame() {
         this.gameStarted = false;
         this.gameOver = false;
@@ -73,9 +85,9 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         startGame();
     }
 
-    @Override
-    public void save() {
-
+    public void newGame(GameModel m) {
+        myself = m;
+        newGame();
     }
 
     /**

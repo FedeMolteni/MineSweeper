@@ -8,9 +8,12 @@ public class GameAction {
         WIN
     }
 
-    private final ActionType type;
-    private final int row;
-    private final int col;
+    public GameAction() {
+    }
+
+    private ActionType type;
+    private int row;
+    private int col;
 
     public GameAction(ActionType type, int row, int col) {
         this.type = type;

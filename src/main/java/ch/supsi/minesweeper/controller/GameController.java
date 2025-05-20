@@ -5,6 +5,7 @@ import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.DataView;
+import javafx.stage.Window;
 
 import java.util.List;
 
@@ -34,17 +35,27 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     }
 
     @Override
-    public void newGame() {
+    public void newGame(GameModel g) {
         gameModel.newGame();
         this.views.forEach(DataView::update);
     }
 
     @Override
-    public void save() {
+    public void save(GameModel g) {
         // do whatever you must do to start a new game
 
         // then update your views
         this.views.forEach(DataView::update);
+    }
+
+    @Override
+    public void saveAs(GameModel model, Window parentWindow) {
+
+    }
+
+    @Override
+    public void open(Window window) {
+
     }
 
     @Override

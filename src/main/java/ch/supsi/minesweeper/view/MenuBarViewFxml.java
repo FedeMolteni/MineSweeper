@@ -111,11 +111,17 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private void createBehaviour() {
         // new
-        this.newMenuItem.setOnAction(event -> this.gameEventHandler.newGame());
+        this.newMenuItem.setOnAction(event -> gameEventHandler.newGame(this.gameModel));
         this.newMenuItem.setDisable(false);
 
         // save
-        this.saveMenuItem.setOnAction(event -> this.gameEventHandler.save());
+        this.saveMenuItem.setOnAction(event -> gameEventHandler.save(this.gameModel));
+
+        //save as
+        this.saveAsMenuItem.setOnAction(event -> gameEventHandler.saveAs(this.gameModel, this.getNode().getScene().getWindow()));
+
+        //open
+        this.openMenuItem.setOnAction(event -> gameEventHandler.open(this.getNode().getScene().getWindow()));
 
         // preference menu dialog
         this.preferencesMenuItem.setOnAction(event -> {
