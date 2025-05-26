@@ -49,7 +49,8 @@ public class MainFx extends Application {
     @Override
     public void start(Stage primaryStage) {
         // Initialize exit controller
-        exitController = new ExitController(primaryStage);
+        exitController = ExitController.getInstance();
+        exitController.setStage(primaryStage);
         
         // SCAFFOLDING OF MAIN PANE
         BorderPane mainBorderPane = new BorderPane();
