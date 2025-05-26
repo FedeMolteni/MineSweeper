@@ -3,11 +3,18 @@ package ch.supsi.minesweeper.controller;
 import javafx.stage.Stage;
 
 public class ExitController implements ExitHandler {
-    private final Stage primaryStage;
+    private ExitController instance;
+    private Stage primaryStage;
 
-    public ExitController(Stage primaryStage) {
-        this.primaryStage = primaryStage;
+    public ExitController getInstance() {
+        if (instance == null) {
+            instance = new ExitController();
+        }
+        return instance;
     }
+
+    // Singleton pattern
+    private ExitController() {}
 
     /**
      * Closes the application.
@@ -22,4 +29,10 @@ public class ExitController implements ExitHandler {
             primaryStage.close();
         });
     }
+
+    @Override
+    public void setStage(Stage stage) {
+        this.primaryStage = stage;
+    }
+
 }
