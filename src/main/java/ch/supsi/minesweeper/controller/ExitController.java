@@ -3,10 +3,10 @@ package ch.supsi.minesweeper.controller;
 import javafx.stage.Stage;
 
 public class ExitController implements ExitHandler {
-    private ExitController instance;
+    private static ExitController instance;
     private Stage primaryStage;
 
-    public ExitController getInstance() {
+    public static ExitController getInstance() {
         if (instance == null) {
             instance = new ExitController();
         }
