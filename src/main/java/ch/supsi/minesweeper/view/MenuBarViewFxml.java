@@ -109,21 +109,24 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.gameModel = (GameModel) model;
     }
 
+    /**
+     * Initializes all menu items behaviour, adding event listeners for each of them
+     */
     private void createBehaviour() {
-        // new
+        // New
         this.newMenuItem.setOnAction(event -> gameEventHandler.newGame(this.gameModel));
         this.newMenuItem.setDisable(false);
 
-        // save
+        // Save
         this.saveMenuItem.setOnAction(event -> gameEventHandler.save(this.gameModel));
 
-        //save as
+        // Save as
         this.saveAsMenuItem.setOnAction(event -> gameEventHandler.saveAs(this.gameModel, this.getNode().getScene().getWindow()));
 
-        //open
+        // Open
         this.openMenuItem.setOnAction(event -> gameEventHandler.open(this.getNode().getScene().getWindow()));
 
-        // preference menu dialog
+        // Preferences menu dialog
         this.preferencesMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
@@ -177,10 +180,10 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     @Override
     public void update() {
-        // get your data from the model, if needed
-        // then update this view here
+        // Get your data from the model, if needed
+        // Then update this view here
 
-        // Abilita solo "New" e "Quit" quando il gioco non è iniziato
+        // Disables "New" and "Quit" options when game is not started yet
         boolean gameStarted = gameModel.isGameStarted();
         //openMenuItem.setDisable(!gameStarted);
         saveMenuItem.setDisable(!gameStarted);
