@@ -126,7 +126,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         // Open
         this.openMenuItem.setOnAction(event -> gameEventHandler.open(this.getNode().getScene().getWindow()));
 
-        // Preferences menu dialog
+        // Preferences
         this.preferencesMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/preferences.fxml"));
@@ -141,6 +141,7 @@ public class MenuBarViewFxml implements ControlledFxView {
             }
         });
 
+        // Help
         this.helpMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/help.fxml"));
@@ -155,6 +156,7 @@ public class MenuBarViewFxml implements ControlledFxView {
             }
         });
 
+        // About
         this.aboutMenuItem.setOnAction(event -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/about.fxml"));
@@ -169,8 +171,6 @@ public class MenuBarViewFxml implements ControlledFxView {
             }
         });
 
-
-        // TODO add event handlers for all necessary menu items
     }
 
     @Override
