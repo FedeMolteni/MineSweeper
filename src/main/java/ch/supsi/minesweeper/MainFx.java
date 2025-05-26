@@ -1,10 +1,8 @@
 package ch.supsi.minesweeper;
 
-import ch.supsi.minesweeper.controller.GameController;
+import ch.supsi.minesweeper.controller.*;
 import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.GameModel;
-import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.view.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -23,6 +21,7 @@ public class MainFx extends Application {
     private final UncontrolledFxView userFeedbackView;
     private final GameEventHandler gameEventHandler;
     private final PlayerEventHandler playerEventHandler;
+    private ExitHandler exitController;
 
     public MainFx() {
         // GAME MODEL
@@ -49,21 +48,9 @@ public class MainFx extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        // handle the main window close request
-        // in real life, this event should not be dealt with here!
-        // it should actually be delegated to a suitable ExitController!
-        primaryStage.setOnCloseRequest(
-                windowEvent -> {
-                    // consume the window event (the main window would be closed otherwise no matter what)
-                    windowEvent.consume();
-
-                    // quit the app
-                    // replace this hard close
-                    // by delegating the work to a suitable controller
-                    primaryStage.close();
-                }
-        );
-
+        // Initialize exit controller
+        exitController = new ExitController(primaryStage);
+        
         // SCAFFOLDING OF MAIN PANE
         BorderPane mainBorderPane = new BorderPane();
         mainBorderPane.setTop(this.menuBarView.getNode());
