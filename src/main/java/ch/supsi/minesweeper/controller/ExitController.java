@@ -5,7 +5,7 @@ import javafx.stage.Stage;
 
 public class ExitController implements ExitHandler {
     private static ExitController instance;
-    private Stage primaryStage;
+    private Stage stage;
 
     public static ExitController getInstance() {
         if (instance == null) {
@@ -23,22 +23,16 @@ public class ExitController implements ExitHandler {
      */
     @Override
     public void quit() throws NoStageException {
-        if (primaryStage == null) {
-            throw new NoStageException("Error: ExitController has no Stage to close");
+        if (stage == null) {
+            throw new NoStageException("Error: ExitHandler has no Stage to close");
         }
 
-        primaryStage.setOnCloseRequest(windowEvent -> {
-            // Consume the window event (the main window would be closed otherwise no matter what)
-            windowEvent.consume();
-
-            // Quit the app
-            primaryStage.close();
-        });
+        stage.close();
     }
 
     @Override
     public void setStage(Stage stage) {
-        this.primaryStage = stage;
+        this.stage = stage;
     }
 
 }

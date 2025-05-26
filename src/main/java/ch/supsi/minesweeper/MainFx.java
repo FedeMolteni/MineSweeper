@@ -48,6 +48,7 @@ public class MainFx extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+
         // Initialize exit controller
         exitController = ExitController.getInstance();
         exitController.setStage(primaryStage);

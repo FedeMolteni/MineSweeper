@@ -111,8 +111,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.createBehaviour();
         this.gameEventHandler = (GameEventHandler) eventHandler;
         this.gameModel = (GameModel) model;
-        // TODO uncomment after method implementation
-        //exitHandler = ExitController.getInstance();
+        exitHandler = ExitController.getInstance();
     }
 
     /**
