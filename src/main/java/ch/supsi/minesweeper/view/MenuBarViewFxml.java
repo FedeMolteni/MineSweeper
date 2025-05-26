@@ -9,15 +9,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
+import javafx.scene.control.*;
+import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.Locale;
 import java.util.MissingResourceException;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class MenuBarViewFxml implements ControlledFxView {
@@ -168,6 +168,21 @@ public class MenuBarViewFxml implements ControlledFxView {
                 stage.show();
             } catch (IOException e) {
                 e.printStackTrace();
+            }
+        });
+
+        // Quit
+        this.quitMenuItem.setOnAction(event -> {
+            Alert a = new Alert(AlertType.CONFIRMATION);
+            // TODO localize messages
+            a.setTitle("Alert Title");
+            // Remove header text
+            a.setHeaderText(null);
+            a.setContentText("Are you sure you want to quit?");
+
+            Optional<ButtonType> result = a.showAndWait();
+            if (result.isPresent() && result.get().equals(ButtonType.OK)) {
+                // TODO implement quit() method of ExitController
             }
         });
 
