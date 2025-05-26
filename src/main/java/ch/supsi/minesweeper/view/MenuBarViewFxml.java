@@ -1,6 +1,8 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
+import ch.supsi.minesweeper.controller.ExitController;
+import ch.supsi.minesweeper.controller.ExitHandler;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
@@ -26,6 +28,7 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private GameEventHandler gameEventHandler;
     private GameModel gameModel;
+    private ExitHandler exitHandler;
 
     @FXML
     private MenuBar menuBar;
@@ -107,6 +110,8 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.createBehaviour();
         this.gameEventHandler = (GameEventHandler) eventHandler;
         this.gameModel = (GameModel) model;
+        // TODO uncomment after method implementation
+        //exitHandler = ExitController.getInstance();
     }
 
     /**
@@ -182,7 +187,7 @@ public class MenuBarViewFxml implements ControlledFxView {
 
             Optional<ButtonType> result = a.showAndWait();
             if (result.isPresent() && result.get().equals(ButtonType.OK)) {
-                // TODO implement quit() method of ExitController
+                exitHandler.quit();
             }
         });
 
