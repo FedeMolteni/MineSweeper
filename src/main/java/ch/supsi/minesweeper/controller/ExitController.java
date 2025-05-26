@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.controller;
 
+import ch.supsi.minesweeper.exception.NoStageException;
 import javafx.stage.Stage;
 
 public class ExitController implements ExitHandler {
@@ -17,10 +18,15 @@ public class ExitController implements ExitHandler {
     private ExitController() {}
 
     /**
-     * Closes the application.
+     * Closes the application
+     * @throws NoStageException if no primary stage has been set
      */
     @Override
-    public void quit() {
+    public void quit() throws NoStageException {
+        if (primaryStage == null) {
+            throw new NoStageException("Error: ExitController has no Stage to close");
+        }
+
         primaryStage.setOnCloseRequest(windowEvent -> {
             // Consume the window event (the main window would be closed otherwise no matter what)
             windowEvent.consume();

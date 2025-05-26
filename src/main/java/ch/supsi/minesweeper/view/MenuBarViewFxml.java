@@ -3,6 +3,7 @@ package ch.supsi.minesweeper.view;
 import ch.supsi.minesweeper.controller.EventHandler;
 import ch.supsi.minesweeper.controller.ExitController;
 import ch.supsi.minesweeper.controller.ExitHandler;
+import ch.supsi.minesweeper.exception.NoStageException;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
@@ -187,7 +188,11 @@ public class MenuBarViewFxml implements ControlledFxView {
 
             Optional<ButtonType> result = a.showAndWait();
             if (result.isPresent() && result.get().equals(ButtonType.OK)) {
-                exitHandler.quit();
+                try {
+                    exitHandler.quit();
+                } catch (NoStageException e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
 
