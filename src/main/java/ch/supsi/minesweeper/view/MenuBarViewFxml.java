@@ -179,11 +179,16 @@ public class MenuBarViewFxml implements ControlledFxView {
         // Quit
         this.quitMenuItem.setOnAction(event -> {
             Alert a = new Alert(AlertType.CONFIRMATION);
-            // TODO localize messages
-            a.setTitle("Alert Title");
+            ResourceBundle bundle = getResourceBundle();
+
+            String title = bundle.getString("quit.title");
+            a.setTitle(title);
+
             // Remove header text
             a.setHeaderText(null);
-            a.setContentText("Are you sure you want to quit?");
+
+            String message = bundle.getString("quit.message");
+            a.setContentText(message);
 
             Optional<ButtonType> result = a.showAndWait();
             if (result.isPresent() && result.get().equals(ButtonType.OK)) {
