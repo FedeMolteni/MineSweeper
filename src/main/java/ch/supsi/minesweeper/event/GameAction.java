@@ -2,6 +2,7 @@ package ch.supsi.minesweeper.event;
 
 public class GameAction {
     public enum ActionType {
+        NEW,    // game started
         MOVE,
         FLAG,
         UNFLAG,

@@ -80,10 +80,7 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
         Object[] messageParams = null; // Per messaggi con parametri (come le coordinate)
         String style = "-fx-fill: black;";  // Stile di default
 
-        if (action != null && action.getType() == GameAction.ActionType.WIN) {
-            messageKey = "feedback.gameWin";
-            style = "-fx-fill: green;";
-        } else if (gameModel.isGameOver()) {
+        if (gameModel.isGameOver()) {
             messageKey = "feedback.gameOver";
             style = "-fx-fill: red;";
         } else if (!gameModel.checkMaxFlags()) {
@@ -92,6 +89,9 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
             messageParams = new Object[]{action.getRow(), action.getCol()};
 
             switch (action.getType()) {
+                case NEW:
+                    messageKey = "feedback.new";
+                    break;
                 case MOVE:
                     messageKey = "feedback.actionMove";
                     break;
@@ -100,6 +100,10 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
                     break;
                 case UNFLAG:
                     messageKey = "feedback.actionUnflag";
+                    break;
+                case WIN:
+                    messageKey = "feedback.gameWin";
+                    style = "-fx-fill: green;";
                     break;
                 default:    // Tipi non gestiti
                     messageKey = "feedback.actionUnknown"; // Fallback

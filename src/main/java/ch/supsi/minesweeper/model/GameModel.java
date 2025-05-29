@@ -72,7 +72,8 @@ public class GameModel extends AbstractModel implements PlayerEventHandler {
     public void newGame() {
         this.gameStarted = false;
         this.gameOver = false;
-        this.lastAction = null; // reset eventuali azioni salvate
+        // totalMines is passed as a messageParam, so do not remove or change it
+        this.lastAction = new GameAction(GameAction.ActionType.NEW, totalMines, totalMines);
         this.nFlagged = 0;
 
         for (int row = 0; row < rows; row++) {
