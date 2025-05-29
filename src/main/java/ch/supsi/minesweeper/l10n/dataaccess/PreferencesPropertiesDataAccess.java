@@ -14,7 +14,7 @@ import java.util.Locale;
 
 public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInterface {
 
-    private static final String defaultPreferencesPath = "/i18n/default-user-preferences.properties";
+    private static final String defaultPreferencesPath = "/default-user-preferences.properties";
     private static final String APP_NAME = "minesweeper"; // Nome dell'applicazione usato per creare la sottocartella
     private static final String preferencesFile = "preferences.properties";
 
