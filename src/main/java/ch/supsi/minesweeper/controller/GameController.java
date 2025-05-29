@@ -34,7 +34,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     }
 
     public void initialize(List<DataView> views) {
-        this.gameModel.setTotalMines(Integer.parseInt(PreferencesController.getInstance().getCurrentNumberOfMines()));
+        this.gameModel.setTotalMines(PreferencesController.getInstance().getCurrentNumberOfMines());
         this.views = views;
         dataManager = new GamePersistence();
     }

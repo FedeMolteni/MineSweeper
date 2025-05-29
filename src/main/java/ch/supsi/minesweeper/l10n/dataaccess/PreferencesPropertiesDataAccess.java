@@ -145,7 +145,7 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
         return true;
     }
 
-    private Properties loadDefaultPreferences() {
+    public Properties loadDefaultPreferences() {
         Properties defaultPreferences = new Properties();
         try {
             InputStream defaultPreferencesStream = this.getClass().getResourceAsStream(defaultPreferencesPath);

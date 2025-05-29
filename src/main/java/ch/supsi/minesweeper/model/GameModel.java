@@ -12,6 +12,9 @@ import java.util.Random;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GameModel extends AbstractModel implements PlayerEventHandler {
 
+    public static final int MIN_MINES = 1;
+    public static final int MAX_MINES = 80;
+
     private static GameModel myself;
 
     public static void setMyself(GameModel model) {

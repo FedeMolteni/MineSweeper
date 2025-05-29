@@ -1,6 +1,8 @@
 package ch.supsi.minesweeper.l10n.application;
 
 import ch.supsi.minesweeper.l10n.business.PreferencesModel;
+import ch.supsi.minesweeper.l10n.dataaccess.PreferencesPropertiesDataAccess;
+import ch.supsi.minesweeper.model.GameModel;
 
 public class PreferencesController {
 
@@ -39,9 +41,20 @@ public class PreferencesController {
         return this.preferencesModel.getCurrentLanguage();
     }
 
-    public String getCurrentNumberOfMines() {
-        // Delega la chiamata al modello
-        return this.preferencesModel.getCurrentNumberOfMines();
+    public int getCurrentNumberOfMines() {
+        // Tries to parse the property in the user's config file
+        // If it's not valid it falls back to the default value
+        int mines;
+        try {
+            mines = Integer.parseInt(this.preferencesModel.getCurrentNumberOfMines());
+            if (mines < GameModel.MIN_MINES || mines > GameModel.MAX_MINES) {
+                throw new Exception("Invalid number of mines");
+            }
+        } catch (Exception e) {
+            mines = Integer.parseInt(PreferencesPropertiesDataAccess.getInstance().loadDefaultPreferences().getProperty("mines"));
+        }
+
+        return mines;
     }
 
     public void setPreference(String key, String value) {
