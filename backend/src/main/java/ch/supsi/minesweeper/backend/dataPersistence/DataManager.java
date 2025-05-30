@@ -1,6 +1,6 @@
-package ch.supsi.minesweeper.dataPersistence;
+package ch.supsi.minesweeper.backend.dataPersistence;
 
-import ch.supsi.minesweeper.model.GameModel;
+import ch.supsi.minesweeper.backend.model.GameModel;
 import javafx.stage.Window;
 
 public interface DataManager {

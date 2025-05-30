@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.event;
+package ch.supsi.minesweeper.backend.event;
 
 public class GameAction {
     public enum ActionType {

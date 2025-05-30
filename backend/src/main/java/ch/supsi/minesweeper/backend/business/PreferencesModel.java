@@ -1,11 +1,8 @@
-package ch.supsi.minesweeper.l10n.business;
+package ch.supsi.minesweeper.backend.business;
 
 import ch.supsi.minesweeper.l10n.application.PreferencesBusinessInterface;
 import ch.supsi.minesweeper.l10n.dataaccess.PreferencesPropertiesDataAccess;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Properties;
 
 public class PreferencesModel implements PreferencesBusinessInterface {

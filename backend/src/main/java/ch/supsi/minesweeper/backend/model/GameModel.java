@@ -1,8 +1,8 @@
-package ch.supsi.minesweeper.model;
+package ch.supsi.minesweeper.backend.model;
 
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
-import ch.supsi.minesweeper.event.GameAction;
+import ch.supsi.minesweeper.backend.event.GameAction;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import javafx.scene.control.Cell;

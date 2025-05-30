@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.l10n.business;
+package ch.supsi.minesweeper.backend.business;
 
 import java.util.List;
 import java.util.Locale;

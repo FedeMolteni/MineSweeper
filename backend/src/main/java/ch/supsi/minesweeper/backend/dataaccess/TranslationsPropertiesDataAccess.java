@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.l10n.dataaccess;
+package ch.supsi.minesweeper.backend.dataaccess;
 
 import ch.supsi.minesweeper.l10n.business.TranslationsDataAccessInterface;
 
