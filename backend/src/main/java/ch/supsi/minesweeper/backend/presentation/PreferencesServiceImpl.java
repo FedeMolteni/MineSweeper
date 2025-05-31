@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.backend.presentation;
 
-import ch.supsi.minesweeper.backend.l10n.business.PreferencesModel;
+import ch.supsi.minesweeper.backend.business.PreferencesModel;
 
 public class PreferencesServiceImpl implements PreferencesService {
     private static PreferencesServiceImpl instance;
