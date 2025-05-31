@@ -1,7 +1,6 @@
 package ch.supsi.minesweeper.backend.model;
 
 import ch.supsi.minesweeper.backend.event.GameAction;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import java.util.Random;
