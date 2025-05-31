@@ -1,9 +1,9 @@
 package ch.supsi.minesweeper.frontend.view;
 
-import ch.supsi.minesweeper.event.GameAction;
+import ch.supsi.minesweeper.backend.event.GameAction;
+import ch.supsi.minesweeper.backend.model.AbstractModel;
+import ch.supsi.minesweeper.backend.model.GameModel;
 import ch.supsi.minesweeper.frontend.controller.TranslationsController;
-import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -16,9 +16,7 @@ import java.net.URL;
 public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     private static UserFeedbackViewFxml myself;
-
     private GameModel gameModel;
-
     private TranslationsController translationsController;
 
     @FXML
