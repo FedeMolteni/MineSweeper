@@ -1,12 +1,14 @@
 package ch.supsi.minesweeper.frontend.view;
 
+import ch.supsi.minesweeper.backend.model.AbstractModel;
+import ch.supsi.minesweeper.backend.presentation.GameService;
+import ch.supsi.minesweeper.backend.model.GameModel;
+import ch.supsi.minesweeper.backend.presentation.GameServiceImpl;
 import ch.supsi.minesweeper.frontend.controller.EventHandler;
 import ch.supsi.minesweeper.frontend.controller.ExitController;
 import ch.supsi.minesweeper.frontend.controller.ExitHandler;
 import ch.supsi.minesweeper.frontend.exception.NoStageException;
 import ch.supsi.minesweeper.frontend.controller.PreferencesController;
-import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -25,8 +27,7 @@ import java.util.ResourceBundle;
 public class MenuBarViewFxml implements ControlledFxView {
 
     private static MenuBarViewFxml myself;
-
-    private GameEventHandler gameEventHandler;
+    private GameService gameService;
     private GameModel gameModel;
     private ExitHandler exitHandler;
 
@@ -107,28 +108,20 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     @Override
     public void initialize(EventHandler eventHandler, AbstractModel model) {
-        this.createBehaviour();
-        this.gameEventHandler = (GameEventHandler) eventHandler;
+        this.gameService = GameServiceImpl.getInstance();
         this.gameModel = (GameModel) model;
-        exitHandler = ExitController.getInstance();
+        this.exitHandler = ExitController.getInstance();
+        this.createBehaviour();
     }
 
     /**
      * Initializes all menu items behaviour, adding event listeners for each of them
      */
     private void createBehaviour() {
-        // New
-        this.newMenuItem.setOnAction(event -> gameEventHandler.newGame(this.gameModel));
-        this.newMenuItem.setDisable(false);
-
-        // Save
-        this.saveMenuItem.setOnAction(event -> gameEventHandler.save(this.gameModel));
-
-        // Save as
-        this.saveAsMenuItem.setOnAction(event -> gameEventHandler.saveAs(this.gameModel, this.getNode().getScene().getWindow()));
-
-        // Open
-        this.openMenuItem.setOnAction(event -> gameEventHandler.open(this.getNode().getScene().getWindow()));
+        this.newMenuItem.setOnAction(event -> gameService.newGame());
+        this.saveMenuItem.setOnAction(event -> gameService.saveGame(gameModel));
+        this.saveAsMenuItem.setOnAction(event -> gameService.saveGameAs(gameModel, this.getNode().getScene().getWindow()));
+        this.openMenuItem.setOnAction(event -> gameService.openGame(this.getNode().getScene().getWindow()));
 
         // Preferences
         this.preferencesMenuItem.setOnAction(event -> {

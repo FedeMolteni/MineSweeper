@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.frontend;
 
+import ch.supsi.minesweeper.backend.model.AbstractModel;
 import ch.supsi.minesweeper.backend.model.GameModel;
 import ch.supsi.minesweeper.backend.presentation.GameService;
 import ch.supsi.minesweeper.backend.presentation.GameServiceImpl;
@@ -15,7 +16,7 @@ public class MainFx extends Application {
 
     public static final String APP_TITLE = "mine sweeper";
 
-    private final GameModel gameModel;
+    private final AbstractModel gameModel;
     private final ControlledFxView menuBarView;
     private final ControlledFxView gameBoardView;
     private final UncontrolledFxView userFeedbackView;
