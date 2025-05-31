@@ -1,10 +1,111 @@
-# minesweeper
+# Minesweeper
+
+## Overview
+This project implements a Java-based Minesweeper game using the **MVC** pattern in the frontend and a **layered architecture** in the backend. The application supports multi-language user interfaces and persistent user preferences.
+
+---
 
 ## Modules
-The project is split up in two modules:
-- *frontend* is responsible for handling the interaction between the user and the application and follows the *MVC* architectural pattern.
-- *backend* is responsible for managing data. It follows a *layered* design pattern.
 
-### Backend
-The backend is currently split into the following packages:
-1. *presentation*: it's the "outer" package responsible for communicating with the frontend.
+- **frontend**: Handles the graphical interface and user interactions.
+- **backend**: Manages core game logic, persistence, and application preferences.
+
+---
+
+## Backend
+
+### Key Packages
+
+1. **presentation**
+    - *Service Layer*: Bridges frontend and backend logic.
+    - Important classes:
+        - `GameServiceImpl`: central class for game actions like `move`, `flag`, and saving/loading games.
+        - `PreferencesServiceImpl`: manages reading and writing user preferences.
+        - `TranslationsBusinessInterface`: defines translation operations.
+
+2. **business**
+    - *Application Logic Layer*: Models and interfaces for preferences and translation logic.
+    - `PreferencesModel`: manages user preferences, including language and mine count.
+    - `TranslationsModel`: loads and manages translations based on selected locale.
+
+3. **dataaccess**
+    - *Persistence Access Layer*: Reads/writes configuration data from property files.
+    - `PreferencesPropertiesDataAccess`: saves preferences in the user’s home directory (`preferences.properties`).
+    - `TranslationsPropertiesDataAccess`: loads translations from `resources/i18n`.
+
+4. **dataPersistence**
+    - *Game Save/Load Logic*:
+        - `GamePersistence`: serializes and deserializes `GameModel` to/from JSON using Jackson.
+
+5. **model**
+    - *Domain Entities*:
+        - `GameModel`: represents the core game state, handles game rules, mine placement, and game progression.
+        - `CellModel`: represents each cell in the grid.
+
+6. **event**
+    - Defines event structures like `GameAction`, which captures moves and game state transitions.
+
+---
+
+## Frontend
+
+The frontend uses **JavaFX** for UI and follows MVC principles.
+
+### Main Components
+
+- `MainFx`: application entry point, initializes the UI and wires controllers and views.
+- **controller**: event-driven logic (e.g., `GameController`, `ExitController`).
+- **view**:
+    - `GameBoardViewFxml`, `MenuBarViewFxml`, `PreferencesViewFxml`: handle game board, menu, and preferences dialog respectively.
+    - `UserFeedbackViewFxml`: shows translated feedback messages.
+
+---
+
+## Configurations
+
+### Where Preferences Are Read/Written
+- File: `preferences.properties`
+- Managed by: `PreferencesPropertiesDataAccess`
+- Location:
+    - **macOS**: `~/Library/Application Support/minesweeper/preferences.properties`
+    - **Windows**: `%APPDATA%\minesweeper\preferences.properties`
+    - **Linux**: `~/.config/minesweeper/preferences.properties`
+
+### How to Change Language
+- Preferences file property: `language-tag`
+- Supported values (see `supported-languages.properties`):
+    - `"en-US"`, `"it-CH"`, etc.
+- Change dynamically through `PreferencesViewFxml` or directly editing `preferences.properties`
+
+### Translation Files
+Located in: src/main/resources/i18n/
+- labels_en.properties
+- labels_it.properties
+- supported-languages.properties
+
+
+---
+
+## How the Language Setting Works
+
+1. `PreferencesController` reads the saved language tag.
+2. `TranslationsModel` loads the corresponding `ResourceBundle`.
+3. UI elements call `TranslationsController.translate(key)` to retrieve the translated string.
+
+---
+
+## How Game Logic Works
+
+- Game start: `GameController.newGame()` → initializes a `GameModel`.
+- Each move (`move`, `flag`) updates the model and triggers UI updates.
+- End of game is determined inside `GameModel.move()`, which checks win/lose conditions.
+
+---
+
+## Notes
+
+- The system uses **singleton** patterns in most service/model classes.
+- Preferences are saved immediately when changed in the preferences UI.
+- Game state is stored in JSON (`game_save.json`) using Jackson.
+
+
