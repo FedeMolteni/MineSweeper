@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.backend.dataaccess;
 
-import ch.supsi.minesweeper.l10n.business.PreferencesDataAccessInterface;
+import ch.supsi.minesweeper.backend.business.PreferencesDataAccessInterface;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
