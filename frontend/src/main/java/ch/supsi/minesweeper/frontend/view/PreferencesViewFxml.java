@@ -1,7 +1,7 @@
 package ch.supsi.minesweeper.frontend.view;
 
-import ch.supsi.minesweeper.frontend.application.PreferencesController;
-import ch.supsi.minesweeper.frontend.application.TranslationsController;
+import ch.supsi.minesweeper.frontend.controller.PreferencesController;
+import ch.supsi.minesweeper.frontend.controller.TranslationsController;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;

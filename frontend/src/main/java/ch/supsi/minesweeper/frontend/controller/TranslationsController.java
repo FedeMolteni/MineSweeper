@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.frontend.application;
+package ch.supsi.minesweeper.frontend.controller;
 
 import ch.supsi.minesweeper.l10n.business.PreferencesModel;
 import ch.supsi.minesweeper.l10n.business.TranslationsModel;

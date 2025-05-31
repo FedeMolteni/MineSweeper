@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.frontend.view;
 
-import ch.supsi.minesweeper.frontend.application.TranslationsController;
+import ch.supsi.minesweeper.frontend.controller.TranslationsController;
 import javafx.scene.control.Label;
 
 public class AboutViewFxml {

@@ -1,7 +1,7 @@
 package ch.supsi.minesweeper.frontend.view;
 
 import ch.supsi.minesweeper.event.GameAction;
-import ch.supsi.minesweeper.frontend.application.TranslationsController;
+import ch.supsi.minesweeper.frontend.controller.TranslationsController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
