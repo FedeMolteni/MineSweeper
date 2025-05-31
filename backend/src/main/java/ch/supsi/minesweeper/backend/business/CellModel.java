@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.backend.model;
+package ch.supsi.minesweeper.backend.business;
 
 public class CellModel extends AbstractModel {
     private boolean isMine;

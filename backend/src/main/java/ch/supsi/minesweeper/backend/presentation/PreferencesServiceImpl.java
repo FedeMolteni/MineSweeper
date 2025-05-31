@@ -2,7 +2,7 @@ package ch.supsi.minesweeper.backend.presentation;
 
 import ch.supsi.minesweeper.backend.business.PreferencesModel;
 import ch.supsi.minesweeper.backend.dataaccess.PreferencesPropertiesDataAccess;
-import ch.supsi.minesweeper.backend.model.GameModel;
+import ch.supsi.minesweeper.backend.business.GameModel;
 
 public class PreferencesServiceImpl implements PreferencesService {
     private static PreferencesServiceImpl instance;

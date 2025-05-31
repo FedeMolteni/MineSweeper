@@ -1,8 +1,8 @@
 package ch.supsi.minesweeper.frontend.view;
 
-import ch.supsi.minesweeper.backend.model.AbstractModel;
+import ch.supsi.minesweeper.backend.business.AbstractModel;
 import ch.supsi.minesweeper.backend.presentation.GameService;
-import ch.supsi.minesweeper.backend.model.GameModel;
+import ch.supsi.minesweeper.backend.business.GameModel;
 import ch.supsi.minesweeper.backend.presentation.GameServiceImpl;
 import ch.supsi.minesweeper.frontend.controller.EventHandler;
 import ch.supsi.minesweeper.frontend.controller.ExitController;

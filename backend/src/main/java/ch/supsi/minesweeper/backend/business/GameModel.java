@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.backend.model;
+package ch.supsi.minesweeper.backend.business;
 
 import ch.supsi.minesweeper.backend.event.GameAction;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

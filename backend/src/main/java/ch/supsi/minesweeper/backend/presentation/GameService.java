@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.backend.presentation;
 
-import ch.supsi.minesweeper.backend.model.GameModel;
+import ch.supsi.minesweeper.backend.business.GameModel;
 import javafx.stage.Window;
 
 public interface GameService {

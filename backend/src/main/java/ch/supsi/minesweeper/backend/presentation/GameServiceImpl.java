@@ -1,10 +1,10 @@
 package ch.supsi.minesweeper.backend.presentation;
 
-import ch.supsi.minesweeper.backend.dataPersistence.DataManager;
-import ch.supsi.minesweeper.backend.dataPersistence.GamePersistence;
+import ch.supsi.minesweeper.backend.dataaccess.DataManager;
+import ch.supsi.minesweeper.backend.dataaccess.GamePersistence;
 import ch.supsi.minesweeper.backend.event.GameAction;
-import ch.supsi.minesweeper.backend.model.CellModel;
-import ch.supsi.minesweeper.backend.model.GameModel;
+import ch.supsi.minesweeper.backend.business.CellModel;
+import ch.supsi.minesweeper.backend.business.GameModel;
 import javafx.stage.Window;
 
 public class GameServiceImpl implements GameService {
