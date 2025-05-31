@@ -1,6 +1,5 @@
 package ch.supsi.minesweeper.backend.dataPersistence;
 
-import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.backend.model.GameModel;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import javafx.stage.FileChooser;
