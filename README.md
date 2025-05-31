@@ -10,6 +10,14 @@ This project implements a Java-based Minesweeper game using the **MVC** pattern 
 - **frontend**: Handles the graphical interface and user interactions.
 - **backend**: Manages core game logic, persistence, and application preferences.
 
+*Note*: Since the project is divided into two separate modules (frontend and backend), you need to import them manually when using IntelliJ IDEA.
+To do this:
+	1.	Go to File → Project Structure….
+	2.	Under the Modules section, click the ”+” button and choose Import Module.
+	3.	Select the frontend or backend directory and confirm.
+	4.	Repeat the process for the other module.
+	5.	Make sure both modules are properly configured and recognized by the main project.
+
 ---
 
 ## Backend
