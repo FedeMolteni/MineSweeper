@@ -1,16 +1,13 @@
 package ch.supsi.minesweeper.backend.model;
 
-import ch.supsi.minesweeper.controller.GameEventHandler;
-import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.backend.event.GameAction;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import javafx.scene.control.Cell;
 
 import java.util.Random;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class GameModel extends AbstractModel implements PlayerEventHandler {
+public class GameModel extends AbstractModel {
 
     public static final int MIN_MINES = 1;
     public static final int MAX_MINES = 80;
@@ -104,7 +101,6 @@ public class GameModel extends AbstractModel implements PlayerEventHandler {
      * @param row La riga della cella selezionata (0-based).
      * @param col La colonna della cella selezionata (0-based).
      */
-    @Override
     public void move(int row, int col) {
         // Ignora la mossa se la partita non è ancora iniziata o se è finita
         if (gameOver || !gameStarted) {
@@ -173,8 +169,6 @@ public class GameModel extends AbstractModel implements PlayerEventHandler {
         return nFlagged < totalMines;
     }
 
-
-    @Override
     public void flag(int row, int col) {
         CellModel cell = grid[row][col];
         if (!cell.isFlagged() && checkMaxFlags()) {
