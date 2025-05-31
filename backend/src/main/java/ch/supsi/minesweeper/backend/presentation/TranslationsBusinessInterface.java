@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.l10n.application;
+package ch.supsi.minesweeper.backend.presentation;
 
 public interface TranslationsBusinessInterface {
 
