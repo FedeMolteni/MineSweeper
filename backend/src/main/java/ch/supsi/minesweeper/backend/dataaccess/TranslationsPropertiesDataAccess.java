@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.backend.dataaccess;
 
-import ch.supsi.minesweeper.l10n.business.TranslationsDataAccessInterface;
+import ch.supsi.minesweeper.backend.business.TranslationsDataAccessInterface;
 
 import java.io.IOException;
 import java.io.InputStream;
