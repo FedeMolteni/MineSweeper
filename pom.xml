@@ -61,7 +61,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>ch.supsi.minesweeper.Main</mainClass>
+                            <mainClass>ch.supsi.minesweeper.frontend.Main</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
