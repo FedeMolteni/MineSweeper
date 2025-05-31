@@ -1,7 +1,7 @@
 package ch.supsi.minesweeper.backend.business;
 
-import ch.supsi.minesweeper.l10n.application.PreferencesBusinessInterface;
-import ch.supsi.minesweeper.l10n.dataaccess.PreferencesPropertiesDataAccess;
+import ch.supsi.minesweeper.backend.presentation.PreferencesBusinessInterface;
+import ch.supsi.minesweeper.backend.dataaccess.PreferencesPropertiesDataAccess;
 
 import java.util.Properties;
 
