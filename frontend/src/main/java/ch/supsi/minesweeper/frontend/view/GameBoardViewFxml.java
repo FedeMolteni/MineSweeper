@@ -1,9 +1,11 @@
 package ch.supsi.minesweeper.frontend.view;
 
 import ch.supsi.minesweeper.frontend.controller.EventHandler;
-import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.CellModel;
-import ch.supsi.minesweeper.model.GameModel;
+import ch.supsi.minesweeper.backend.model.AbstractModel;
+import ch.supsi.minesweeper.backend.model.CellModel;
+import ch.supsi.minesweeper.backend.model.GameModel;
+import ch.supsi.minesweeper.backend.presentation.GameService;
+import ch.supsi.minesweeper.backend.presentation.GameServiceImpl;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -19,11 +21,8 @@ import java.util.Objects;
 public class GameBoardViewFxml implements ControlledFxView {
 
     private static GameBoardViewFxml myself;
-
-    private PlayerEventHandler playerEventHandler;
-
+    private GameService gameService;
     private GameModel gameModel;
-
     private final Button[][] cellModels = new Button[9][9];
 
     @FXML
@@ -35,50 +34,33 @@ public class GameBoardViewFxml implements ControlledFxView {
     public static GameBoardViewFxml getInstance() {
         if (myself == null) {
             myself = new GameBoardViewFxml();
-
-//            try {
-//                URL fxmlUrl = GameBoardViewFxml.class.getResource("/gameboard.fxml");
-//                if (fxmlUrl != null) {
-//                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
-//                    fxmlLoader.setController(myself);
-//                    fxmlLoader.load();
-//                }
-//
-//            } catch (IOException e) {
-//                throw new RuntimeException(e);
-//            }
         }
-
         return myself;
     }
 
     @Override
     public void initialize(EventHandler eventHandler, AbstractModel model) {
-        this.createBehaviour();
-        this.playerEventHandler = (PlayerEventHandler) eventHandler;
+        this.gameService = GameServiceImpl.getInstance();
         this.gameModel = (GameModel) model;
+        this.createBehaviour();
     }
 
     private void createBehaviour() {
-        System.out.println("createBehaviour() chiamato --> generazione dei pulsanti!!!");
-        // TODO ricordarsi di cambiare i valori FISSI!!!
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 9; col++) {
                 Button cell = new Button();
-
-                // Estetica di ogni bottone
                 cell.setFont(new Font("Verdana", 17));
                 cell.setAlignment(Pos.BASELINE_CENTER);
-                cell.setMinSize(40, 40); // optional, per dargli una dimensione
-                cell.setFocusTraversable(false); // 🔹 evita il bordo blu
+                cell.setMinSize(40, 40);
+                cell.setFocusTraversable(false);
 
                 int finalRow = row;
                 int finalCol = col;
                 cell.setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
-                        this.playerEventHandler.move(finalRow, finalCol);
+                        gameService.move(finalRow, finalCol);
                     } else if (event.getButton() == MouseButton.SECONDARY) {
-                        this.playerEventHandler.flag(finalRow, finalCol);
+                        gameService.flag(finalRow, finalCol);
                     }
                 });
 
