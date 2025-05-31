@@ -4,7 +4,6 @@ import ch.supsi.minesweeper.frontend.controller.EventHandler;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.model.CellModel;
 import ch.supsi.minesweeper.model.GameModel;
-import ch.supsi.minesweeper.frontend.controller.PlayerEventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;

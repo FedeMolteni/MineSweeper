@@ -6,7 +6,6 @@ import ch.supsi.minesweeper.frontend.controller.ExitHandler;
 import ch.supsi.minesweeper.frontend.exception.NoStageException;
 import ch.supsi.minesweeper.frontend.application.PreferencesController;
 import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.frontend.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
