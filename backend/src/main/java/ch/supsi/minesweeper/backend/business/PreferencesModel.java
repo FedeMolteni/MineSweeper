@@ -47,6 +47,7 @@ public class PreferencesModel implements PreferencesBusinessInterface {
     }
 
     public String getCurrentNumberOfMines() {
+        System.out.println("Numero di mine lette da file: " + userPreferences.getProperty("mines"));
         return userPreferences.getProperty("mines");
     }
 

@@ -31,6 +31,7 @@ public class MenuBarViewFxml implements ControlledFxView, GameObserver {
     private GameService gameService;
     private GameModel gameModel;
     private ExitHandler exitHandler;
+    private static final PreferencesController prefController = PreferencesController.getInstance();
 
     @FXML
     private MenuBar menuBar;
@@ -63,7 +64,7 @@ public class MenuBarViewFxml implements ControlledFxView, GameObserver {
     }
 
     private static ResourceBundle getResourceBundle() {
-        PreferencesController prefController = PreferencesController.getInstance();
+        // PreferencesController prefController = PreferencesController.getInstance();
         String langTag = prefController.getCurrentLanguage();
 
         if (langTag == null || langTag.trim().isEmpty()) {
@@ -111,6 +112,11 @@ public class MenuBarViewFxml implements ControlledFxView, GameObserver {
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         this.gameService = GameServiceImpl.getInstance();
         this.gameModel = (GameModel) model;
+        this.gameModel.setTotalMines(
+                Integer.parseInt(
+                        prefController.getCurrentNumberOfMines()
+                )
+        );
         this.gameService = GameServiceImpl.getInstance();
         this.gameService.registerObserver(this);
         this.exitHandler = ExitController.getInstance();

@@ -37,7 +37,7 @@ public class PreferencesServiceImpl implements PreferencesService {
         } catch (Exception e) {
             mines = Integer.parseInt(PreferencesPropertiesDataAccess.getInstance().loadDefaultPreferences().getProperty("mines"));
         }
-
+        System.out.println("Current number of mines: " + mines);
         return "" + mines;
     }
 
