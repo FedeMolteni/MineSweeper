@@ -30,6 +30,8 @@ To do this:
         - `GameServiceImpl`: central class for game actions like `move`, `flag`, and saving/loading games.
         - `PreferencesServiceImpl`: manages reading and writing user preferences.
         - `TranslationsBusinessInterface`: defines translation operations.
+        - `GameObserver`: To overcome the module separation, it has been introduced a new interface implemented by all views: `GameObserver`. This interface is supposed to be used like the old `View` interface for the backend.
+          In this way the GameModel has an elegant and safe way to tell views to update themselves, without having to rely on concrete implementations.
 
 2. **business**
     - *Application Logic Layer*: Models and interfaces for preferences and translation logic.
@@ -66,7 +68,7 @@ The frontend uses **JavaFX** for UI and follows MVC principles.
 - **view**:
     - `GameBoardViewFxml`, `MenuBarViewFxml`, `PreferencesViewFxml`: handle game board, menu, and preferences dialog respectively.
     - `UserFeedbackViewFxml`: shows translated feedback messages.
-
+    - `implements GameObserver`: simple mechanism to allow the backend to have a way to update every view when required. 
 ---
 
 ## Configurations
