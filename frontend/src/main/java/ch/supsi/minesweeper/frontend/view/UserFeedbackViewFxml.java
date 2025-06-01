@@ -80,18 +80,25 @@ public class UserFeedbackViewFxml implements UncontrolledFxView, GameObserver {
 
     @Override
     public void update() {
+        System.out.println("update() chiamato in UserFeedbackViewFxml");
         GameAction action = gameModel.getLastAction();
         String messageKey = null;
         Object[] messageParams = null; // Per messaggi con parametri (come le coordinate)
         String style = "-fx-fill: black;";  // Stile di default
 
-        if (gameModel.isGameOver()) {
+        if (action != null && action.getType().equals(GameAction.ActionType.WIN)) {
+            messageKey = "feedback.gameWin";
+            style = "-fx-fill: green;";
+        }
+        else if (gameModel.isGameOver()) {
             messageKey = "feedback.gameOver";
             style = "-fx-fill: red;";
         } else if (!gameModel.checkMaxFlags()) {
             messageKey = "feedback.maxFlags";
         } else if (action != null) {    // Gestire le diverse azioni con enum e switch case
             messageParams = new Object[]{action.getRow(), action.getCol()};
+
+            System.out.println("ULTIMA AZIONE: " + action.getType().name());
 
             switch (action.getType()) {
                 case NEW:
@@ -106,10 +113,6 @@ public class UserFeedbackViewFxml implements UncontrolledFxView, GameObserver {
                 case UNFLAG:
                     messageKey = "feedback.actionUnflag";
                     break;
-                case WIN:
-                    messageKey = "feedback.gameWin";
-                    style = "-fx-fill: green;";
-                    break;
                 default:    // Tipi non gestiti
                     messageKey = "feedback.actionUnknown"; // Fallback
                     messageParams = null;
@@ -122,24 +125,20 @@ public class UserFeedbackViewFxml implements UncontrolledFxView, GameObserver {
         }
 
         String message;
-        if (messageKey != null) {
-            String translatedFormat = translationsController.translate(messageKey);
-            if (translatedFormat != null) {
-                if (messageParams != null) {    // La stringa con parametri viene formattata
-                    try {
-                        message = java.text.MessageFormat.format(translatedFormat, messageParams);
-                    } catch (IllegalArgumentException e) {
-                        System.err.println("Errore nella formattazione del messaggio (MessageFormat): " + messageKey + " - " + e.getMessage());
-                        message = translatedFormat; // Fallback
-                    }
-                } else {
-                    message = translatedFormat; // Nessun parametro, niente formattazione
+        String translatedFormat = translationsController.translate(messageKey);
+        if (translatedFormat != null) {
+            if (messageParams != null) {    // La stringa con parametri viene formattata
+                try {
+                    message = java.text.MessageFormat.format(translatedFormat, messageParams);
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Errore nella formattazione del messaggio (MessageFormat): " + messageKey + " - " + e.getMessage());
+                    message = translatedFormat; // Fallback
                 }
             } else {
-                message = "Missing translation for: " + messageKey; // Fallback se la chiave non esiste
+                message = translatedFormat; // Nessun parametro, niente formattazione
             }
         } else {
-            message = ""; // Messaggio vuoto di default
+            message = "Missing translation for: " + messageKey; // Fallback se la chiave non esiste
         }
 
         this.userFeedbackBar.setStyle(style);
