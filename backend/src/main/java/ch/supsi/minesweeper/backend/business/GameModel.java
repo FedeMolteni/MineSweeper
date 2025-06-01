@@ -170,11 +170,11 @@ public class GameModel extends AbstractModel {
 
     public void flag(int row, int col) {
         CellModel cell = grid[row][col];
-        if (!cell.isFlagged() && checkMaxFlags()) {
+        if (!cell.isFlagged()) {
             cell.setFlagged(true);
             this.nFlagged++;
 
-        } else if (cell.isFlagged()) {
+        } else {
             cell.setFlagged(false);
             this.nFlagged--;
         }
@@ -311,5 +311,9 @@ public class GameModel extends AbstractModel {
         } else {
             System.err.println("Attenzione: grid caricata è null!");
         }
+    }
+
+    public int getRemainingFlags() {
+        return totalMines - nFlagged;
     }
 }

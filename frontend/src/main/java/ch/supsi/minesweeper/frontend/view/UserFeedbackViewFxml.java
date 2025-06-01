@@ -89,29 +89,30 @@ public class UserFeedbackViewFxml implements UncontrolledFxView, GameObserver {
         if (action != null && action.getType().equals(GameAction.ActionType.WIN)) {
             messageKey = "feedback.gameWin";
             style = "-fx-fill: green;";
-        }
-        else if (gameModel.isGameOver()) {
+        } else if (gameModel.isGameOver()) {
             messageKey = "feedback.gameOver";
             style = "-fx-fill: red;";
-        } else if (!gameModel.checkMaxFlags()) {
-            messageKey = "feedback.maxFlags";
         } else if (action != null) {    // Gestire le diverse azioni con enum e switch case
-            messageParams = new Object[]{action.getRow(), action.getCol()};
+            int remainingFlags = gameModel.getRemainingFlags();
 
             System.out.println("ULTIMA AZIONE: " + action.getType().name());
 
             switch (action.getType()) {
                 case NEW:
                     messageKey = "feedback.new";
+                    messageParams = new Object[]{action.getRow(), action.getCol()};
                     break;
                 case MOVE:
                     messageKey = "feedback.actionMove";
+                    messageParams = new Object[]{action.getRow(), action.getCol()};
                     break;
                 case FLAG:
                     messageKey = "feedback.actionFlag";
+                    messageParams = new Object[]{action.getRow(), action.getCol(), remainingFlags};
                     break;
                 case UNFLAG:
                     messageKey = "feedback.actionUnflag";
+                    messageParams = new Object[]{action.getRow(), action.getCol(), remainingFlags};
                     break;
                 default:    // Tipi non gestiti
                     messageKey = "feedback.actionUnknown"; // Fallback

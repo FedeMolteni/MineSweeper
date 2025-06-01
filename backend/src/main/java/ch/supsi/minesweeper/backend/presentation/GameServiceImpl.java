@@ -73,7 +73,7 @@ public class GameServiceImpl implements GameService {
         try {
             CellModel cell = gameModel.getCell(row, col);
             if (!cell.isRevealed()) {
-                if (!cell.isFlagged() && gameModel.checkMaxFlags()) {
+                if (!cell.isFlagged()) {
                     gameModel.setLastAction(new GameAction(GameAction.ActionType.FLAG, row, col));
                 } else {
                     gameModel.setLastAction(new GameAction(GameAction.ActionType.UNFLAG, row, col));
