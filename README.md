@@ -127,6 +127,6 @@ Located in: src/main/resources/i18n/
 
 - The system uses **singleton** patterns in most service/model classes.
 - Preferences are saved immediately when changed in the preferences UI.
-- Game state is stored in JSON (`game_save.json`) using Jackson.
+- Game state is stored in JSON (`game_save.json`) using Jackson, placed in the same directory as the `.jar` file.
 
 
