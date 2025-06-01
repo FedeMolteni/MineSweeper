@@ -38,16 +38,19 @@ public class GameServiceImpl implements GameService {
     @Override
     public void saveGame(GameModel model) {
         dataManager.save(model);
+        notifyObservers();
     }
 
     @Override
     public void saveGameAs(GameModel model, Window parentWindow) {
         dataManager.saveAs(model, parentWindow);
+        notifyObservers();
     }
 
     @Override
-    public GameModel openGame(Window parentWindow) {
-        return dataManager.open(parentWindow);
+    public void openGame(Window parentWindow) {
+        this.gameModel.copyFrom(dataManager.open(parentWindow)); //copia i valori presenti nel file nel gameModel attuale
+        notifyObservers();
     }
 
     @Override

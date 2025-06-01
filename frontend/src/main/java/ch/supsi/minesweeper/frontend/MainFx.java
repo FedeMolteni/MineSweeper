@@ -31,8 +31,7 @@ public class MainFx extends Application {
 
         this.menuBarView.initialize(null, gameModel); // EventHandler non più necessario
         this.gameBoardView.initialize(null, gameModel);
-        this.userFeedbackView.initialize(gameModel);
-        GameServiceImpl.getInstance().newGame(); // Inizializza il gioco
+        this.userFeedbackView.initialize(gameModel); // Inizializza il gioco
     }
 
     @Override

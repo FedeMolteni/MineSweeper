@@ -10,7 +10,7 @@ public interface GameService {
 
     void saveGameAs(GameModel model, Window parentWindow);
 
-    GameModel openGame(Window parentWindow);
+    void openGame(Window parentWindow);
 
     void move(int row, int col);
 
