@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.frontend.view;
 
+import ch.supsi.minesweeper.backend.presentation.GameObserver;
 import ch.supsi.minesweeper.frontend.controller.EventHandler;
 import ch.supsi.minesweeper.backend.business.AbstractModel;
 import ch.supsi.minesweeper.backend.business.CellModel;
@@ -18,7 +19,7 @@ import javafx.scene.text.Font;
 
 import java.util.Objects;
 
-public class GameBoardViewFxml implements ControlledFxView {
+public class GameBoardViewFxml implements ControlledFxView, GameObserver {
 
     private static GameBoardViewFxml myself;
     private GameService gameService;
@@ -42,6 +43,8 @@ public class GameBoardViewFxml implements ControlledFxView {
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         this.gameService = GameServiceImpl.getInstance();
         this.gameModel = (GameModel) model;
+        this.gameService = GameServiceImpl.getInstance();
+        this.gameService.registerObserver(this);
         this.createBehaviour();
     }
 
@@ -118,6 +121,11 @@ public class GameBoardViewFxml implements ControlledFxView {
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
+    }
+
+    @Override
+    public void onGameUpdated() {
+        update(); // metodo già esistente nella tua classe
     }
 
     private void updateGridEnabledState() {

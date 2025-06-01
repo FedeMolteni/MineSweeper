@@ -1,5 +1,8 @@
 package ch.supsi.minesweeper.backend.presentation;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import ch.supsi.minesweeper.backend.dataaccess.DataManager;
 import ch.supsi.minesweeper.backend.dataaccess.GamePersistence;
 import ch.supsi.minesweeper.backend.event.GameAction;
@@ -11,6 +14,8 @@ public class GameServiceImpl implements GameService {
     private static GameServiceImpl instance;
     private final GameModel gameModel;
     private final DataManager dataManager;
+
+    private final List<GameObserver> observerList = new ArrayList<>();
 
     private GameServiceImpl() {
         this.gameModel = GameModel.getInstance();
@@ -27,6 +32,7 @@ public class GameServiceImpl implements GameService {
     @Override
     public void newGame() {
         gameModel.newGame();
+        notifyObservers();
     }
 
     @Override
@@ -52,6 +58,7 @@ public class GameServiceImpl implements GameService {
         }
         gameModel.setLastAction(new GameAction(GameAction.ActionType.MOVE, row, col));
         gameModel.move(row, col);
+        notifyObservers();
     }
 
     @Override
@@ -69,6 +76,7 @@ public class GameServiceImpl implements GameService {
                     gameModel.setLastAction(new GameAction(GameAction.ActionType.UNFLAG, row, col));
                 }
                 gameModel.flag(row, col);
+                notifyObservers();
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -78,5 +86,17 @@ public class GameServiceImpl implements GameService {
     @Override
     public GameModel getGameModel() {
         return gameModel;
+    }
+
+    public void registerObserver(GameObserver observer) {
+        if (!observerList.contains(observer)) {
+            observerList.add(observer);
+        }
+    }
+
+    private void notifyObservers() {
+        for (GameObserver observer : observerList) {
+            observer.onGameUpdated();
+        }
     }
 }

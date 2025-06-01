@@ -1,6 +1,7 @@
 package ch.supsi.minesweeper.frontend.view;
 
 import ch.supsi.minesweeper.backend.business.AbstractModel;
+import ch.supsi.minesweeper.backend.presentation.GameObserver;
 import ch.supsi.minesweeper.backend.presentation.GameService;
 import ch.supsi.minesweeper.backend.business.GameModel;
 import ch.supsi.minesweeper.backend.presentation.GameServiceImpl;
@@ -24,7 +25,7 @@ import java.util.MissingResourceException;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-public class MenuBarViewFxml implements ControlledFxView {
+public class MenuBarViewFxml implements ControlledFxView, GameObserver {
 
     private static MenuBarViewFxml myself;
     private GameService gameService;
@@ -110,6 +111,8 @@ public class MenuBarViewFxml implements ControlledFxView {
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         this.gameService = GameServiceImpl.getInstance();
         this.gameModel = (GameModel) model;
+        this.gameService = GameServiceImpl.getInstance();
+        this.gameService.registerObserver(this);
         this.exitHandler = ExitController.getInstance();
         this.createBehaviour();
     }
@@ -211,6 +214,11 @@ public class MenuBarViewFxml implements ControlledFxView {
         saveAsMenuItem.setDisable(!gameStarted);
 
         System.out.println(this.getClass().getSimpleName() + " updated");
+    }
+
+    @Override
+    public void onGameUpdated() {
+        update(); // metodo già esistente nella tua classe
     }
 
     // May be used to reload the language without closing the app

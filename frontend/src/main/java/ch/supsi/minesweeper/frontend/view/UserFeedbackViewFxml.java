@@ -3,6 +3,9 @@ package ch.supsi.minesweeper.frontend.view;
 import ch.supsi.minesweeper.backend.event.GameAction;
 import ch.supsi.minesweeper.backend.business.AbstractModel;
 import ch.supsi.minesweeper.backend.business.GameModel;
+import ch.supsi.minesweeper.backend.presentation.GameObserver;
+import ch.supsi.minesweeper.backend.presentation.GameService;
+import ch.supsi.minesweeper.backend.presentation.GameServiceImpl;
 import ch.supsi.minesweeper.frontend.controller.TranslationsController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,11 +16,13 @@ import javafx.scene.text.Text;
 import java.io.IOException;
 import java.net.URL;
 
-public class UserFeedbackViewFxml implements UncontrolledFxView {
+public class UserFeedbackViewFxml implements UncontrolledFxView, GameObserver {
 
     private static UserFeedbackViewFxml myself;
     private GameModel gameModel;
     private TranslationsController translationsController;
+
+    private GameService gameService;
 
     @FXML
     private ScrollPane containerPane;
@@ -52,6 +57,8 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     @Override
     public void initialize(AbstractModel model) {
         this.gameModel = (GameModel) model;
+        this.gameService = GameServiceImpl.getInstance();
+        this.gameService.registerObserver(this);
         this.containerPane.setStyle(
                 "-fx-background-insets: 0; " +
                         "-fx-border-color: transparent; " +
@@ -138,6 +145,11 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
         this.userFeedbackBar.setStyle(style);
         this.userFeedbackBar.setText(message);
 
+    }
+
+    @Override
+    public void onGameUpdated() {
+        update(); // metodo già esistente nella tua classe
     }
 
 }
