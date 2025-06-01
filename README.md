@@ -96,6 +96,14 @@ Located in: src/main/resources/i18n/
 
 ---
 
+## Mine Count Preferences
+- property key: `mines`
+- Cold-loaded during backend model setup
+- Accessed via: `PreferencesReader.getInitialNumberOfMines()`
+- Used by: `GameModel.getInstance() during singleton initialization`
+
+---
+
 ## How the Language Setting Works
 
 1. `PreferencesController` reads the saved language tag.
@@ -106,9 +114,12 @@ Located in: src/main/resources/i18n/
 
 ## How Game Logic Works
 
-- Game start: `GameController.newGame()` → initializes a `GameModel`.
-- Each move (`move`, `flag`) updates the model and triggers UI updates.
-- End of game is determined inside `GameModel.move()`, which checks win/lose conditions.
+1. App starts via `MainFx`, calling `GameService.getGameModel()`
+2. `GameModel.getInstance()` initializes state, including reading mine count from `PreferencesReader`
+3. `GameServiceImpl` exposes operations like:
+    - `newGame()`, `move(row, col)`, `flag(row, col)`
+4. Views observe the model (`GameObserver`) and refresh on updates
+5. Game state is saved/loaded using `GamePersistence`
 
 ---
 
