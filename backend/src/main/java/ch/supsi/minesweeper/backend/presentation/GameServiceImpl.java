@@ -12,7 +12,7 @@ import javafx.stage.Window;
 
 public class GameServiceImpl implements GameService {
     private static GameServiceImpl instance;
-    private final GameModel gameModel;
+    private GameModel gameModel;
     private final DataManager dataManager;
 
     private final List<GameObserver> observerList = new ArrayList<>();
@@ -49,7 +49,7 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public void openGame(Window parentWindow) {
-        this.gameModel.copyFrom(dataManager.open(parentWindow)); //copia i valori presenti nel file nel gameModel attuale
+        this.gameModel = dataManager.open(parentWindow); //copia i valori presenti nel file nel gameModel attuale
         notifyObservers();
     }
 
